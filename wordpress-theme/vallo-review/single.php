@@ -31,16 +31,20 @@ while ( have_posts() ) :
 	?>
 
 	<main class="vr-container vr-section">
-		<div style="margin-bottom:24px;">
-			<a class="vr-btn-outline" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				&larr; <?php esc_html_e( 'Back to Magazine', 'vallo-review' ); ?>
-			</a>
-		</div>
+		<nav class="vr-breadcrumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'vallo-review' ); ?>">
+			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php echo esc_html( get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'The American Article' ); ?></a>
+			<?php if ( ! empty( $cats ) ) : ?>
+				<span aria-hidden="true">/</span>
+				<a href="<?php echo esc_url( get_category_link( $cats[0]->term_id ) ); ?>"><?php echo esc_html( $cat_name ); ?></a>
+			<?php endif; ?>
+			<span aria-hidden="true">/</span>
+			<span aria-current="page" style="color:var(--vr-ink);font-weight:500;"><?php the_title(); ?></span>
+		</nav>
 
 		<header class="vr-article-header">
 			<div class="vr-meta">
 				<span class="vr-kicker"><?php echo esc_html( $cat_name ); ?></span> ·
-				<?php echo esc_html( get_the_date( 'F j, Y' ) ); ?> ·
+				<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y' ) ); ?></time> ·
 				<?php
 				printf(
 					/* translators: %d: reading time in minutes */
@@ -71,7 +75,7 @@ while ( have_posts() ) :
 
 		<?php if ( $thumb_lead ) : ?>
 			<div class="vr-featured-media" style="margin-bottom:36px;max-height:560px;">
-				<img src="<?php echo esc_url( $thumb_lead ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>">
+				<img src="<?php echo esc_url( $thumb_lead ); ?>" alt="<?php echo esc_attr( get_the_title() ); ?>" width="1200" height="675" loading="eager" decoding="sync" fetchpriority="high">
 				<button
 					type="button"
 					class="vr-lightbox-trigger"
@@ -104,7 +108,7 @@ while ( have_posts() ) :
 						?>
 						<div class="vr-gallery-tile">
 							<div class="vr-card-media" style="border-radius:0;">
-								<img src="<?php echo esc_url( $att_card ); ?>" alt="<?php echo esc_attr( get_the_title( $att_id ) ); ?>">
+								<img src="<?php echo esc_url( $att_card ); ?>" alt="<?php echo esc_attr( get_the_title( $att_id ) ); ?>" width="800" height="600" loading="lazy" decoding="async">
 								<button
 									type="button"
 									class="vr-lightbox-trigger"

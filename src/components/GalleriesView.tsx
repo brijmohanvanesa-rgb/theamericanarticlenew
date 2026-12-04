@@ -45,7 +45,7 @@ export function GalleriesView({
         </div>
 
         <div
-          className="inline-flex items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-[#1A1B18] border border-stone-200 dark:border-stone-800 shrink-0"
+          className="inline-flex max-w-full overflow-x-auto items-center gap-1 p-1 rounded-lg bg-stone-100 dark:bg-[#1A1B18] border border-stone-200 dark:border-stone-800 shrink-0"
           role="tablist"
           aria-label="Filter gallery plates"
         >
@@ -62,7 +62,7 @@ export function GalleriesView({
               role="tab"
               aria-selected={kindFilter === tab.id}
               onClick={() => setKindFilter(tab.id)}
-              className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
+              className={`min-h-[38px] px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 kindFilter === tab.id
                   ? 'bg-white dark:bg-[#262823] text-[#141414] dark:text-[#F3F3EF] shadow-xs'
                   : 'text-stone-600 dark:text-stone-400 hover:text-[#141414] dark:hover:text-[#F3F3EF]'
@@ -78,7 +78,7 @@ export function GalleriesView({
         {visiblePlates.map(({ post, item, indexInPost }) => (
           <article
             key={item.id}
-            className="border border-stone-200 dark:border-stone-800 rounded-xl overflow-hidden bg-white dark:bg-[#171815] flex flex-col"
+            className="cv-card border border-stone-200 dark:border-stone-800 rounded-xl overflow-hidden bg-white dark:bg-[#171815] flex flex-col"
           >
             <div className="relative aspect-[4/3] bg-stone-100 dark:bg-stone-900 overflow-hidden group">
               {item.kind === 'photo' ? (
@@ -87,6 +87,10 @@ export function GalleriesView({
                   alt={item.caption}
                   title={item.title}
                   category={post.category}
+                  loading="lazy"
+                  decoding="async"
+                  width={800}
+                  height={600}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                 />
               ) : (

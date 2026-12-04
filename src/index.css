@@ -13,11 +13,13 @@
     scroll-behavior: smooth;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-size-adjust: 100%;
   }
 
   body {
     background-color: #ffffff;
     color: #141414;
+    overflow-x: clip;
   }
 
   .dark body {
@@ -30,6 +32,11 @@
   font-variant-numeric: tabular-nums;
 }
 
+.cv-card {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 380px;
+}
+
 .editorial-dropcap::first-letter {
   font-family: var(--font-serif);
   font-size: 3.25rem;
@@ -39,6 +46,14 @@
   margin-right: 0.65rem;
   margin-top: 0.25rem;
   color: inherit;
+}
+
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

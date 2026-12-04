@@ -232,3 +232,83 @@ test('validateCommentInput, slugifyTitle, and exportSpecsAsCsv work reliably', (
   const csv = exportSpecsAsCsv(samplePosts[0], 'imperial');
   assert.ok(csv.includes('"Powertrain","Peak Output","858","hp"'));
 });
+
+import { buildPageSeoMeta, DEFAULT_SEO_TITLE } from './seo';
+import {
+  buildAiAgentManifest,
+  buildArticleMarkdown,
+  buildJsonFeed,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+} from './llms';
+
+test('buildPageSeoMeta generates valid homepage and article Schema.org metadata', () => {
+  const homeMeta = buildPageSeoMeta({
+    activePage: 'magazine',
+    selectedPost: null,
+    selectedCategory: 'All',
+    baseUrl: 'https://theamericanarticle.example',
+    posts: samplePosts,
+  });
+
+  assert.equal(homeMeta.title, DEFAULT_SEO_TITLE);
+  assert.ok(homeMeta.title.length >= 30 && homeMeta.title.length <= 60);
+  assert.ok(homeMeta.description.length >= 120 && homeMeta.description.length <= 160);
+  assert.equal(homeMeta.ogType, 'website');
+  assert.equal(homeMeta.canonicalUrl, 'https://theamericanarticle.example/');
+
+  const articleMeta = buildPageSeoMeta({
+    activePage: 'magazine',
+    selectedPost: samplePosts[0],
+    selectedCategory: 'All',
+    baseUrl: 'https://theamericanarticle.example',
+    posts: samplePosts,
+  });
+
+  assert.equal(articleMeta.ogType, 'article');
+  assert.equal(
+    articleMeta.canonicalUrl,
+    'https://theamericanarticle.example/?article=axial-flux-drive'
+  );
+  assert.equal(
+    articleMeta.markdownUrl,
+    'https://theamericanarticle.example/api/posts/axial-flux-drive.md'
+  );
+  assert.ok(articleMeta.ogImage.startsWith('https://theamericanarticle.example/'));
+  const graph = articleMeta.jsonLd['@graph'] as Array<Record<string, unknown>>;
+  assert.equal(graph[0]['@type'], 'TechArticle');
+  assert.equal(graph[1]['@type'], 'BreadcrumbList');
+  const variableMeasured = graph[0]['variableMeasured'] as Array<Record<string, unknown>>;
+  assert.equal(variableMeasured.length, 2);
+  assert.equal(variableMeasured[0]['@type'], 'PropertyValue');
+  assert.equal(variableMeasured[0]['name'], 'Peak Output');
+});
+
+test('llms.ts builds valid llms.txt, Markdown article, llms-full.txt, JSON Feed, and agent manifest', () => {
+  const base = 'https://theamericanarticle.example';
+  const llms = buildLlmsTxt(samplePosts, base);
+  assert.ok(llms.startsWith('# The American Article'));
+  assert.ok(llms.includes(`${base}/llms-full.txt`));
+  assert.ok(llms.includes(`${base}/api/posts/axial-flux-drive.md`));
+
+  const md = buildArticleMarkdown(samplePosts[0], base);
+  assert.ok(md.includes('canonical_url: "https://theamericanarticle.example/?article=axial-flux-drive"'));
+  assert.ok(md.includes('| Powertrain | Peak Output | 640 kW | 858 hp |'));
+
+  const full = buildLlmsFullTxt(samplePosts, base);
+  assert.ok(full.includes('# Axial-Flux Dual Inverter Architecture in Track Chassis'));
+  assert.ok(full.includes('# Bifacial Solar Canopies for Commercial Timber Facilities'));
+
+  const feed = buildJsonFeed(samplePosts, base) as { version: string; items: Array<Record<string, unknown>> };
+  assert.equal(feed.version, 'https://jsonfeed.org/version/1.1');
+  assert.equal(feed.items.length, 2);
+
+  const manifest = buildAiAgentManifest(samplePosts, base) as {
+    discovery: Record<string, string>;
+    metrics_summary: { published_articles: number };
+  };
+  assert.equal(manifest.discovery.llms_txt, `${base}/llms.txt`);
+  assert.equal(manifest.metrics_summary.published_articles, 2);
+});
+
+

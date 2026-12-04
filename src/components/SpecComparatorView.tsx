@@ -74,7 +74,7 @@ export function SpecComparatorView({
         ].map((slot) => (
           <div
             key={slot.slotLabel}
-            className="border border-stone-200 dark:border-stone-800 rounded-xl bg-stone-50/70 dark:bg-[#171815] p-6 space-y-5"
+            className="border border-stone-200 dark:border-stone-800 rounded-xl bg-stone-50/70 dark:bg-[#171815] p-4 sm:p-6 space-y-5"
           >
             <div className="space-y-2">
               <label
@@ -104,7 +104,7 @@ export function SpecComparatorView({
               <button
                 type="button"
                 onClick={() => onSelectPost(slot.post)}
-                className="text-xs font-semibold text-[#4B5918] dark:text-[#D4DC7A] hover:underline inline-flex items-center gap-1 shrink-0 cursor-pointer"
+                className="text-xs font-semibold text-[#4B5918] dark:text-[#D4DC7A] hover:underline inline-flex items-center gap-1 shrink-0 min-h-[36px] cursor-pointer"
               >
                 <span>Read Report</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -114,30 +114,30 @@ export function SpecComparatorView({
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-stone-200 dark:border-stone-800 text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                    <th className="py-2 pr-3 font-medium">Parameter</th>
-                    <th className="py-2 px-3 font-medium text-right">Measured</th>
-                    <th className="py-2 pl-3 font-medium text-right">Baseline Delta</th>
+                  <tr className="border-b border-stone-200 dark:border-stone-800 text-[10px] sm:text-[11px] font-mono uppercase tracking-wider text-stone-500 dark:text-stone-400">
+                    <th className="py-2 pr-2 sm:pr-3 font-medium">Parameter</th>
+                    <th className="py-2 px-2 sm:px-3 font-medium text-right">Measured</th>
+                    <th className="py-2 pl-2 sm:pl-3 font-medium text-right">Baseline Delta</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-stone-200 dark:divide-stone-800 text-sm">
+                <tbody className="divide-y divide-stone-200 dark:divide-stone-800 text-xs sm:text-sm">
                   {slot.post.specs.map((spec) => {
                     const formatted = formatSpecDisplay(spec, unitSystem);
                     const delta = calculateBenchmarkDelta(spec);
                     return (
                       <tr key={spec.id}>
-                        <td className="py-3 pr-3">
+                        <td className="py-3 pr-2 sm:pr-3">
                           <div className="font-medium text-[#141414] dark:text-[#F3F3EF]">
                             {spec.label}
                           </div>
-                          <div className="text-xs text-stone-500 dark:text-stone-400">
+                          <div className="text-[11px] sm:text-xs text-stone-500 dark:text-stone-400">
                             {spec.group}
                           </div>
                         </td>
-                        <td className="py-3 px-3 text-right font-mono tabular-nums font-semibold text-[#141414] dark:text-[#F3F3EF] whitespace-nowrap">
+                        <td className="py-3 px-2 sm:px-3 text-right font-mono tabular-nums font-semibold text-[#141414] dark:text-[#F3F3EF] whitespace-nowrap">
                           {formatted.value} {formatted.unit}
                         </td>
-                        <td className="py-3 pl-3 text-right font-mono tabular-nums text-xs whitespace-nowrap">
+                        <td className="py-3 pl-2 sm:pl-3 text-right font-mono tabular-nums text-[11px] sm:text-xs sm:whitespace-nowrap">
                           {delta ? (
                             <span
                               className={

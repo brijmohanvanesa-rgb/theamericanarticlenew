@@ -71,6 +71,10 @@ export function HomeFeed({
                     alt={post.heroAlt}
                     title={post.title}
                     category={post.category}
+                    loading="eager"
+                    decoding="async"
+                    width={80}
+                    height={80}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
                 </button>
@@ -85,7 +89,7 @@ export function HomeFeed({
                     </button>
                   </h3>
                   <p className="text-xs text-stone-500 dark:text-stone-400">
-                    {post.publishedAt}
+                    <time dateTime={post.publishedIso}>{post.publishedAt}</time>
                   </p>
                 </div>
               </article>
@@ -123,6 +127,11 @@ export function HomeFeed({
                   alt={leadPost.heroAlt}
                   title={leadPost.title}
                   category={leadPost.category}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  width={1200}
+                  height={675}
                   className="w-full h-full lg:min-h-[390px] object-cover group-hover:scale-[1.02] transition-transform duration-300"
                 />
               </button>
@@ -163,7 +172,7 @@ export function HomeFeed({
 
                 <div className="text-xs text-stone-500 dark:text-stone-400">
                   by <span className="font-medium text-stone-800 dark:text-stone-200">{leadPost.authorName}</span>{' '}
-                  · {leadPost.authorRole} — {leadPost.publishedAt}
+                  · {leadPost.authorRole} — <time dateTime={leadPost.publishedIso}>{leadPost.publishedAt}</time>
                 </div>
 
                 <p className="text-sm sm:text-base text-stone-700 dark:text-stone-300 leading-relaxed">
@@ -172,7 +181,7 @@ export function HomeFeed({
               </div>
 
               {/* Quick Spec Strip inside lead panel */}
-              <div className="border-t border-b border-stone-200 dark:border-stone-800 py-3.5 grid grid-cols-3 gap-4">
+              <div className="border-t border-b border-stone-200 dark:border-stone-800 py-3.5 grid grid-cols-3 gap-2.5 sm:gap-4">
                 {leadPost.specs.slice(0, 3).map((spec) => {
                   const formatted = formatSpecDisplay(spec, unitSystem);
                   return (
@@ -180,7 +189,7 @@ export function HomeFeed({
                       <div className="text-[11px] text-stone-500 dark:text-stone-400 truncate">
                         {spec.label}
                       </div>
-                      <div className="font-mono tabular-nums text-base font-semibold text-[#141414] dark:text-[#F3F3EF] mt-0.5">
+                      <div className="font-mono tabular-nums text-sm sm:text-base font-semibold text-[#141414] dark:text-[#F3F3EF] mt-0.5">
                         {formatted.value}{' '}
                         <span className="text-xs font-normal text-stone-500 dark:text-stone-400">
                           {formatted.unit}
@@ -195,7 +204,7 @@ export function HomeFeed({
                 <button
                   type="button"
                   onClick={() => onSelectPost(leadPost)}
-                  className="px-5 py-2.5 rounded-md bg-[#141414] text-white dark:bg-[#D4DC7A] dark:text-[#111210] text-sm font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2 cursor-pointer"
+                  className="min-h-[44px] px-5 py-2.5 rounded-md bg-[#141414] text-white dark:bg-[#D4DC7A] dark:text-[#111210] text-sm font-semibold hover:opacity-90 transition-opacity inline-flex items-center gap-2 cursor-pointer"
                 >
                   <span>Read Full Briefing</span>
                   <ArrowRight className="w-4 h-4" />
@@ -219,6 +228,10 @@ export function HomeFeed({
                     alt={post.heroAlt}
                     title={post.title}
                     category={post.category}
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                   />
                 </button>
@@ -240,7 +253,7 @@ export function HomeFeed({
                     </button>
                   </h3>
                   <p className="text-xs text-stone-500 dark:text-stone-400">
-                    by {post.authorName} — {post.publishedAt}
+                    by {post.authorName} — <time dateTime={post.publishedIso}>{post.publishedAt}</time>
                   </p>
                 </div>
               </article>
@@ -290,6 +303,10 @@ export function HomeFeed({
                       alt={item.caption}
                       title={item.title}
                       category={post.category}
+                      loading="lazy"
+                      decoding="async"
+                      width={800}
+                      height={600}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                     />
                   ) : (
@@ -375,7 +392,7 @@ export function HomeFeed({
                   ? formatSpecDisplay(headlineSpec, unitSystem)
                   : null;
                 return (
-                  <article key={post.id} className="group flex flex-col space-y-3.5">
+                  <article key={post.id} className="cv-card group flex flex-col space-y-3.5">
                     <button
                       type="button"
                       onClick={() => onSelectPost(post)}
@@ -387,6 +404,10 @@ export function HomeFeed({
                         alt={post.heroAlt}
                         title={post.title}
                         category={post.category}
+                        loading="lazy"
+                        decoding="async"
+                        width={800}
+                        height={600}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-200"
                       />
                     </button>
@@ -422,7 +443,7 @@ export function HomeFeed({
 
                       <div className="pt-2 border-t border-stone-200 dark:border-stone-800 flex items-center justify-between gap-2 text-xs">
                         <span className="text-stone-500 dark:text-stone-400 truncate">
-                          by <strong className="font-medium text-stone-700 dark:text-stone-300">{post.authorName}</strong> — {post.publishedAt}
+                          by <strong className="font-medium text-stone-700 dark:text-stone-300">{post.authorName}</strong> — <time dateTime={post.publishedIso}>{post.publishedAt}</time>
                         </span>
                         {formattedSpec && headlineSpec && (
                           <span className="font-mono tabular-nums text-stone-700 dark:text-stone-300 shrink-0">
@@ -441,7 +462,7 @@ export function HomeFeed({
                 <button
                   type="button"
                   onClick={onLoadMore}
-                  className="px-6 py-2.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1E1F1C] text-sm font-semibold text-[#141414] dark:text-[#F3F3EF] hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] transition-colors cursor-pointer"
+                  className="min-h-[44px] px-6 py-2.5 rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-[#1E1F1C] text-sm font-semibold text-[#141414] dark:text-[#F3F3EF] hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] transition-colors cursor-pointer"
                 >
                   Load More ({remainingCount} remaining)
                 </button>

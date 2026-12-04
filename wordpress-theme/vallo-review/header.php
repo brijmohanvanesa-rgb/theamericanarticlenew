@@ -12,7 +12,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 <html <?php language_attributes(); ?>>
 <head>
 	<meta charset="<?php bloginfo( 'charset' ); ?>">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+	<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+	<meta name="theme-color" content="#111210" media="(prefers-color-scheme: dark)">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<script>(function(){try{if(localStorage.getItem('vallo-dark-mode')==='true'){document.documentElement.classList.add('dark');}}catch(e){}})();</script>
 	<?php wp_head(); ?>
 </head>
 <body <?php body_class(); ?>>

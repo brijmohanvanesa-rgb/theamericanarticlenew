@@ -62,7 +62,7 @@ $guest_status = isset( $_GET['guest_status'] ) ? sanitize_key( wp_unslash( $_GET
 			</div>
 		</div>
 
-		<div style="display:grid;grid-template-columns:2fr 1fr;gap:16px;">
+		<div class="vr-form-2col-split">
 			<div>
 				<label class="vr-label" for="guest_title"><?php esc_html_e( 'Article Headline *', 'vallo-review' ); ?></label>
 				<input class="vr-input" type="text" id="guest_title" name="guest_title" required minlength="8" placeholder="800V Silicon-Carbide Inverter Thermal Soak Analysis">
@@ -118,7 +118,7 @@ $guest_status = isset( $_GET['guest_status'] ) ? sanitize_key( wp_unslash( $_GET
 			</div>
 
 			<div id="vr-spec-rows" class="vr-form-grid" style="gap:10px;">
-				<div class="vr-spec-input-row" style="display:grid;grid-template-columns:1fr 1.2fr 0.8fr 0.6fr 1.2fr auto;gap:8px;align-items:center;">
+				<div class="vr-spec-input-row">
 					<input class="vr-input" type="text" name="spec_group[]" placeholder="Group (e.g. Power)">
 					<input class="vr-input" type="text" name="spec_label[]" placeholder="Metric Label (Peak Output)">
 					<input class="vr-input" type="text" name="spec_value[]" placeholder="Value (680)">

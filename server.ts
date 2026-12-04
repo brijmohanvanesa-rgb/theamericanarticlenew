@@ -12,6 +12,13 @@ import {
   validateCommentInput,
   validateGuestPostInput,
 } from './src/utils/editorial';
+import {
+  buildAiAgentManifest,
+  buildArticleMarkdown,
+  buildJsonFeed,
+  buildLlmsFullTxt,
+  buildLlmsTxt,
+} from './src/utils/llms';
 import type { ArticleComment, GuestPost, GuestPostInput, TechnicalSpec } from './src/types/editorial';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -146,6 +153,133 @@ async function startServer() {
   const app = express();
   app.use(express.json({ limit: '2mb' }));
 
+  app.use('/src/assets', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'public, max-age=604800, stale-while-revalidate=86400');
+    next();
+  });
+
+  const resolveOrigin = (req: express.Request): string => {
+    const envUrl = process.env.APP_URL?.trim();
+    if (envUrl && /^https?:\/\//i.test(envUrl)) {
+      return envUrl.replace(/\/+$/, '');
+    }
+    const proto = req.headers['x-forwarded-proto'] || req.protocol || 'http';
+    const host = req.headers['x-forwarded-host'] || req.headers.host || 'localhost:3000';
+    return `${proto}://${host}`;
+  };
+
+  app.get('/robots.txt', (req, res) => {
+    const origin = resolveOrigin(req);
+    res.type('text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(
+      [
+        'User-agent: *',
+        'Allow: /',
+        'Allow: /llms.txt',
+        'Allow: /llms-full.txt',
+        'Allow: /feed.json',
+        'Allow: /api/posts',
+        'Allow: /.well-known/ai-agent.json',
+        'Disallow: /api/download-',
+        '',
+        'User-agent: OAI-SearchBot',
+        'Allow: /',
+        '',
+        'User-agent: ChatGPT-User',
+        'Allow: /',
+        '',
+        'User-agent: GPTBot',
+        'Allow: /',
+        '',
+        'User-agent: ClaudeBot',
+        'Allow: /',
+        '',
+        'User-agent: PerplexityBot',
+        'Allow: /',
+        '',
+        'User-agent: Google-Extended',
+        'Allow: /',
+        '',
+        'User-agent: Applebot-Extended',
+        'Allow: /',
+        '',
+        `Sitemap: ${origin}/sitemap.xml`,
+        `# LLMs-Txt: ${origin}/llms.txt`,
+        '',
+      ].join('\n')
+    );
+  });
+
+  app.get('/llms.txt', (req, res) => {
+    const origin = resolveOrigin(req);
+    const posts = ensurePostsStore();
+    res.type('text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=1800');
+    res.send(buildLlmsTxt(posts, origin));
+  });
+
+  app.get('/llms-full.txt', (req, res) => {
+    const origin = resolveOrigin(req);
+    const posts = ensurePostsStore();
+    res.type('text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=1800');
+    res.send(buildLlmsFullTxt(posts, origin));
+  });
+
+  app.get('/feed.json', (req, res) => {
+    const origin = resolveOrigin(req);
+    const posts = ensurePostsStore();
+    res.type('application/feed+json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=1800');
+    res.json(buildJsonFeed(posts, origin));
+  });
+
+  app.get(['/.well-known/ai-agent.json', '/api/agent-manifest.json'], (req, res) => {
+    const origin = resolveOrigin(req);
+    const posts = ensurePostsStore();
+    res.type('application/json; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.json(buildAiAgentManifest(posts, origin));
+  });
+
+  app.get('/sitemap.xml', (req, res) => {
+    const origin = resolveOrigin(req);
+    const posts = ensurePostsStore();
+    const xmlEscape = (value: string) =>
+      value
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&apos;');
+
+    const staticUrls = [
+      { loc: `${origin}/`, changefreq: 'daily', priority: '1.0' },
+      { loc: `${origin}/?view=galleries`, changefreq: 'weekly', priority: '0.8' },
+      { loc: `${origin}/?view=specs`, changefreq: 'weekly', priority: '0.8' },
+      { loc: `${origin}/?view=policy`, changefreq: 'monthly', priority: '0.5' },
+      { loc: `${origin}/?view=contact`, changefreq: 'monthly', priority: '0.5' },
+    ];
+
+    const urlNodes = [
+      ...staticUrls.map(
+        (u) =>
+          `  <url>\n    <loc>${xmlEscape(u.loc)}</loc>\n    <changefreq>${u.changefreq}</changefreq>\n    <priority>${u.priority}</priority>\n  </url>`
+      ),
+      ...posts.map(
+        (p) =>
+          `  <url>\n    <loc>${xmlEscape(`${origin}/?article=${encodeURIComponent(p.slug)}`)}</loc>\n    <lastmod>${xmlEscape(p.publishedIso)}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.9</priority>\n  </url>`
+      ),
+    ];
+
+    res.type('application/xml; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(
+      `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlNodes.join('\n')}\n</urlset>\n`
+    );
+  });
+
   app.get('/api/health', (_req, res) => {
     res.json({ ok: true });
   });
@@ -218,6 +352,37 @@ async function startServer() {
   app.get('/api/posts', (_req, res) => {
     const posts = ensurePostsStore();
     res.json({ posts });
+  });
+
+  app.get(/^\/api\/posts\/([^/]+)\.md$/, (req, res) => {
+    const slug = decodeURIComponent(req.params[0] || '');
+    const posts = ensurePostsStore();
+    const post = posts.find((p) => p.slug === slug);
+    if (!post) {
+      res.status(404).type('text/plain; charset=utf-8').send('Article not found.');
+      return;
+    }
+    const origin = resolveOrigin(req);
+    res.type('text/markdown; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=1800');
+    res.send(buildArticleMarkdown(post, origin));
+  });
+
+  app.get('/api/posts/:slug', (req, res) => {
+    const { slug } = req.params;
+    const posts = ensurePostsStore();
+    const post = posts.find((p) => p.slug === slug);
+    if (!post) {
+      res.status(404).json({ error: 'Article not found' });
+      return;
+    }
+    const origin = resolveOrigin(req);
+    if (req.headers.accept && req.headers.accept.includes('text/markdown')) {
+      res.type('text/markdown; charset=utf-8');
+      res.send(buildArticleMarkdown(post, origin));
+      return;
+    }
+    res.json({ post });
   });
 
   app.post('/api/posts', (req, res) => {

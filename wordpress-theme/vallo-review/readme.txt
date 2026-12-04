@@ -29,3 +29,11 @@ Editorial industry magazine & guest-post WordPress theme featuring photo galleri
 2. Scroll below the editor to "Vallo Review: Contributor & Technical Performance Specs".
 3. Enter the Contributor Role, Organization, Camera EXIF line, and JSON array of performance parameters.
 4. Readers can toggle between SI and Imperial units live and export the table to CSV.
+
+== AI Platforms & Agent Interoperability ==
+
+1. Built-in /llms.txt, /llms-full.txt, and /.well-known/ai-agent.json endpoints expose clean Markdown and structured JSON for AI search engines and research agents.
+2. Single posts support ?format=md and HTTP Accept: text/markdown content negotiation, plus Schema.org TechArticle PropertyValue and SpeakableSpecification markup.
+3. Virtual robots.txt includes allow directives for OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and Applebot-Extended.
+4. After activating the theme, visit Settings -> Permalinks and click Save Changes once so WordPress registers custom /llms.txt rewrite rules.
+

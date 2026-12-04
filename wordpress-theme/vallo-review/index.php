@@ -58,7 +58,7 @@ get_header();
 					<article class="vr-strip-card">
 						<a class="vr-strip-thumb" href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">
 							<?php if ( $thumb_url ) : ?>
-								<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>">
+								<img src="<?php echo esc_url( $thumb_url ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>" width="240" height="240" loading="eager" decoding="async">
 							<?php endif; ?>
 						</a>
 						<div>
@@ -75,7 +75,9 @@ get_header();
 							<h2 class="vr-strip-title">
 								<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a>
 							</h2>
-							<div class="vr-meta"><?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?></div>
+							<div class="vr-meta">
+								<time datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?></time>
+							</div>
 						</div>
 					</article>
 				<?php endforeach; ?>
@@ -107,7 +109,7 @@ get_header();
 					<div class="vr-featured-media">
 						<a href="<?php echo esc_url( get_permalink( $featured_lead->ID ) ); ?>" style="display:block;height:100%;">
 							<?php if ( $lead_img ) : ?>
-								<img src="<?php echo esc_url( $lead_img ); ?>" alt="<?php echo esc_attr( get_the_title( $featured_lead->ID ) ); ?>">
+								<img src="<?php echo esc_url( $lead_img ); ?>" alt="<?php echo esc_attr( get_the_title( $featured_lead->ID ) ); ?>" width="1200" height="675" loading="eager" decoding="sync" fetchpriority="high">
 							<?php endif; ?>
 						</a>
 						<?php if ( $lead_full ) : ?>
@@ -129,7 +131,7 @@ get_header();
 						<div>
 							<div class="vr-meta">
 								<span class="vr-kicker"><?php echo esc_html( $lead_cat_name ); ?></span> ·
-								<?php echo esc_html( get_the_date( 'F j, Y', $featured_lead->ID ) ); ?> ·
+								<time datetime="<?php echo esc_attr( get_the_date( 'c', $featured_lead->ID ) ); ?>"><?php echo esc_html( get_the_date( 'F j, Y', $featured_lead->ID ) ); ?></time> ·
 								<?php
 								printf(
 									/* translators: %d: reading time in minutes */
@@ -200,11 +202,11 @@ get_header();
 							<article class="vr-card">
 								<a class="vr-card-media" href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">
 									<?php if ( $img ) : ?>
-										<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>">
+										<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>" width="800" height="600" loading="lazy" decoding="async">
 									<?php endif; ?>
 								</a>
 								<div class="vr-meta">
-									<span class="vr-kicker"><?php echo esc_html( $cat_name ); ?></span> · <?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?>
+									<span class="vr-kicker"><?php echo esc_html( $cat_name ); ?></span> · <time datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?></time>
 								</div>
 								<h3 class="vr-card-title-sm">
 									<a href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>"><?php echo esc_html( get_the_title( $item->ID ) ); ?></a>
@@ -241,7 +243,7 @@ get_header();
 						?>
 						<div class="vr-gallery-tile">
 							<div class="vr-card-media" style="border-radius:0;">
-								<img src="<?php echo esc_url( $g_thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $g_item->ID ) ); ?>">
+								<img src="<?php echo esc_url( $g_thumb ); ?>" alt="<?php echo esc_attr( get_the_title( $g_item->ID ) ); ?>" width="800" height="600" loading="lazy" decoding="async">
 								<button
 									type="button"
 									class="vr-lightbox-trigger"
@@ -271,7 +273,11 @@ get_header();
 		<!-- Latest Articles 3-Column Archive -->
 		<section id="latest" class="vr-section" style="padding-top:8px;">
 			<div class="vr-section-head">
-				<h2 class="vr-section-title"><?php esc_html_e( 'Latest Articles', 'vallo-review' ); ?></h2>
+				<?php if ( is_paged() || ! $featured_lead ) : ?>
+					<h1 class="vr-section-title"><?php esc_html_e( 'Latest Articles', 'vallo-review' ); ?></h1>
+				<?php else : ?>
+					<h2 class="vr-section-title"><?php esc_html_e( 'Latest Articles', 'vallo-review' ); ?></h2>
+				<?php endif; ?>
 				<span class="vr-meta"><?php esc_html_e( 'Technical Briefings & Benchmark Notes', 'vallo-review' ); ?></span>
 			</div>
 
@@ -290,12 +296,12 @@ get_header();
 					<article <?php post_class( 'vr-card', $item->ID ); ?>>
 						<a class="vr-card-media" href="<?php echo esc_url( get_permalink( $item->ID ) ); ?>">
 							<?php if ( $img ) : ?>
-								<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>">
+								<img src="<?php echo esc_url( $img ); ?>" alt="<?php echo esc_attr( get_the_title( $item->ID ) ); ?>" width="800" height="600" loading="lazy" decoding="async">
 							<?php endif; ?>
 						</a>
 						<div class="vr-meta">
 							<span class="vr-kicker"><?php echo esc_html( $cat_name ); ?></span> ·
-							<?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?> ·
+							<time datetime="<?php echo esc_attr( get_the_date( 'c', $item->ID ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y', $item->ID ) ); ?></time> ·
 							<?php
 							printf(
 								/* translators: %d: reading time in minutes */

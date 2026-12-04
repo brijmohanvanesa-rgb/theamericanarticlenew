@@ -68,10 +68,217 @@ function vallo_review_scripts() {
 		get_template_directory_uri() . '/assets/js/theme.js',
 		array(),
 		VALLO_REVIEW_VERSION,
-		true
+		array(
+			'strategy'  => 'defer',
+			'in_footer' => true,
+		)
 	);
 }
 add_action( 'wp_enqueue_scripts', 'vallo_review_scripts' );
+
+/**
+ * Strip legacy WordPress head bloat (emojis, generator) for improved Core Web Vitals.
+ */
+function vallo_review_clean_head() {
+	remove_action( 'wp_head', 'print_emoji_detection_script', 7 );
+	remove_action( 'admin_print_scripts', 'print_emoji_detection_script' );
+	remove_action( 'wp_print_styles', 'print_emoji_styles' );
+	remove_action( 'admin_print_styles', 'print_emoji_styles' );
+	remove_action( 'wp_head', 'wp_generator' );
+}
+add_action( 'init', 'vallo_review_clean_head' );
+
+/**
+ * Output Technical SEO metadata, OpenGraph, Twitter Cards, and Schema.org JSON-LD.
+ */
+function vallo_review_seo_head() {
+	$site_name = get_bloginfo( 'name' );
+	$site_desc = get_bloginfo( 'description' );
+	$fallback_desc = $site_desc ? $site_desc : __( 'Independent industry briefings, high-resolution photo galleries, and verified technical performance specifications.', 'vallo-review' );
+
+	$title     = wp_get_document_title();
+	$desc      = $fallback_desc;
+	$canonical = home_url( '/' );
+	$og_type   = 'website';
+	$og_image  = get_template_directory_uri() . '/screenshot.png';
+
+	if ( is_singular() ) {
+		$post_id = get_queried_object_id();
+		$excerpt = wp_strip_all_tags( get_the_excerpt( $post_id ) );
+		if ( ! $excerpt ) {
+			$excerpt = wp_trim_words( wp_strip_all_tags( get_post_field( 'post_content', $post_id ) ), 26 );
+		}
+		$desc      = $excerpt ? $excerpt : $fallback_desc;
+		$canonical = get_permalink( $post_id );
+		$og_type   = is_single() ? 'article' : 'website';
+		$thumb     = get_the_post_thumbnail_url( $post_id, 'vallo-lead' );
+		if ( $thumb ) {
+			$og_image = $thumb;
+		}
+	} elseif ( is_category() || is_tag() ) {
+		$term      = get_queried_object();
+		$canonical = get_term_link( $term );
+		if ( ! empty( $term->description ) ) {
+			$desc = wp_strip_all_tags( $term->description );
+		}
+	} elseif ( is_search() ) {
+		$canonical = get_search_link();
+	}
+
+	if ( is_wp_error( $canonical ) ) {
+		$canonical = home_url( '/' );
+	}
+	?>
+	<meta name="description" content="<?php echo esc_attr( wp_html_excerpt( $desc, 158, '...' ) ); ?>">
+	<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+	<?php if ( ! function_exists( 'wp_get_canonical_url' ) || ! is_singular() ) : ?>
+		<link rel="canonical" href="<?php echo esc_url( $canonical ); ?>">
+	<?php endif; ?>
+	<link rel="alternate" type="text/plain" title="LLMs.txt AI Index" href="<?php echo esc_url( home_url( '/llms.txt' ) ); ?>">
+	<?php if ( is_single() ) : ?>
+		<link rel="alternate" type="text/markdown" title="Markdown Article & Telemetry" href="<?php echo esc_url( add_query_arg( 'format', 'md', $canonical ) ); ?>">
+	<?php endif; ?>
+	<meta property="og:site_name" content="<?php echo esc_attr( $site_name ); ?>">
+	<meta property="og:type" content="<?php echo esc_attr( $og_type ); ?>">
+	<meta property="og:title" content="<?php echo esc_attr( $title ); ?>">
+	<meta property="og:description" content="<?php echo esc_attr( wp_html_excerpt( $desc, 158, '...' ) ); ?>">
+	<meta property="og:url" content="<?php echo esc_url( $canonical ); ?>">
+	<meta property="og:image" content="<?php echo esc_url( $og_image ); ?>">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="<?php echo esc_attr( $title ); ?>">
+	<meta name="twitter:description" content="<?php echo esc_attr( wp_html_excerpt( $desc, 158, '...' ) ); ?>">
+	<meta name="twitter:image" content="<?php echo esc_url( $og_image ); ?>">
+	<?php
+	$schema = array(
+		'@context'        => 'https://schema.org',
+		'@type'           => 'WebSite',
+		'@id'             => home_url( '/#website' ),
+		'name'            => $site_name,
+		'url'             => home_url( '/' ),
+		'potentialAction' => array(
+			'@type'       => 'SearchAction',
+			'target'      => home_url( '/?s={search_term_string}' ),
+			'query-input' => 'required name=search_term_string',
+		),
+	);
+
+	if ( is_single() ) {
+		$pid         = get_queried_object_id();
+		$author_name = get_post_meta( $pid, '_vallo_guest_author_name', true );
+		$author_role = get_post_meta( $pid, '_vallo_author_role', true );
+		$author_org  = get_post_meta( $pid, '_vallo_author_org', true );
+		if ( ! $author_name ) {
+			$author_name = get_the_author_meta( 'display_name', get_post_field( 'post_author', $pid ) );
+		}
+		$cats     = get_the_category( $pid );
+		$cat_name = ! empty( $cats ) ? $cats[0]->name : 'Industry';
+		$cat_url  = ! empty( $cats ) ? get_category_link( $cats[0]->term_id ) : home_url( '/' );
+		$specs    = vallo_review_get_specs( $pid );
+
+		$variable_measured = array();
+		$keyword_list      = array( $cat_name );
+		foreach ( $specs as $spec ) {
+			$lbl    = isset( $spec['label'] ) ? $spec['label'] : '';
+			$val    = isset( $spec['value'] ) ? $spec['value'] : '';
+			$unit   = isset( $spec['unit'] ) ? $spec['unit'] : '';
+			$grp    = isset( $spec['group'] ) ? $spec['group'] : 'Performance';
+			$note   = isset( $spec['note'] ) ? $spec['note'] : '';
+			$imp    = vallo_review_convert_imperial( $val, $unit );
+			if ( '' !== $lbl ) {
+				$keyword_list[]      = $lbl;
+				$variable_measured[] = array(
+					'@type'       => 'PropertyValue',
+					'propertyID'  => $grp,
+					'name'        => $lbl,
+					'value'       => $val,
+					'unitText'    => $unit,
+					'description' => trim( $imp['value'] . ' ' . $imp['unit'] . ( $note ? ' · ' . $note : '' ) ),
+				);
+			}
+		}
+
+		$author_schema = array(
+			'@type' => 'Person',
+			'name'  => $author_name,
+		);
+		if ( $author_role ) {
+			$author_schema['jobTitle'] = $author_role;
+		}
+		if ( $author_org ) {
+			$author_schema['worksFor'] = array(
+				'@type' => 'Organization',
+				'name'  => $author_org,
+			);
+		}
+
+		$md_url = add_query_arg( 'format', 'md', $canonical );
+		$schema = array(
+			'@context' => 'https://schema.org',
+			'@graph'   => array(
+				array(
+					'@type'               => 'TechArticle',
+					'@id'                 => $canonical . '#article',
+					'headline'            => get_the_title( $pid ),
+					'description'         => wp_html_excerpt( $desc, 158, '...' ),
+					'image'               => array( $og_image ),
+					'datePublished'       => get_the_date( 'c', $pid ),
+					'dateModified'        => get_the_modified_date( 'c', $pid ),
+					'articleSection'      => $cat_name,
+					'keywords'            => implode( ', ', array_slice( $keyword_list, 0, 8 ) ),
+					'isAccessibleForFree' => true,
+					'speakable'           => array(
+						'@type'       => 'SpeakableSpecification',
+						'cssSelector' => array( 'h1.vr-article-title', '.vr-prose > p:first-of-type' ),
+					),
+					'variableMeasured'    => $variable_measured,
+					'encoding'            => array(
+						'@type'          => 'MediaObject',
+						'encodingFormat' => 'text/markdown',
+						'contentUrl'     => $md_url,
+					),
+					'author'              => $author_schema,
+					'publisher'           => array(
+						'@type' => 'Organization',
+						'@id'   => home_url( '/#organization' ),
+						'name'  => $site_name,
+					),
+					'mainEntityOfPage'    => array(
+						'@type' => 'WebPage',
+						'@id'   => $canonical,
+					),
+				),
+				array(
+					'@type'           => 'BreadcrumbList',
+					'@id'             => $canonical . '#breadcrumb',
+					'itemListElement' => array(
+						array(
+							'@type'    => 'ListItem',
+							'position' => 1,
+							'name'     => __( 'Magazine', 'vallo-review' ),
+							'item'     => home_url( '/' ),
+						),
+						array(
+							'@type'    => 'ListItem',
+							'position' => 2,
+							'name'     => $cat_name,
+							'item'     => is_wp_error( $cat_url ) ? home_url( '/' ) : $cat_url,
+						),
+						array(
+							'@type'    => 'ListItem',
+							'position' => 3,
+							'name'     => get_the_title( $pid ),
+							'item'     => $canonical,
+						),
+					),
+				),
+			),
+		);
+	}
+	?>
+	<script type="application/ld+json"><?php echo wp_json_encode( $schema ); ?></script>
+	<?php
+}
+add_action( 'wp_head', 'vallo_review_seo_head', 5 );
 
 /**
  * Estimate reading time in minutes.
@@ -307,3 +514,248 @@ function vallo_review_submit_page_url() {
 	}
 	return home_url( '/#guest-submit' );
 }
+
+/**
+ * Register AI Platform & Agent discovery endpoints (/llms.txt, /llms-full.txt, /.well-known/ai-agent.json).
+ */
+function vallo_review_register_ai_routes() {
+	add_rewrite_rule( '^llms\.txt$', 'index.php?vallo_ai=llms', 'top' );
+	add_rewrite_rule( '^llms-full\.txt$', 'index.php?vallo_ai=llms_full', 'top' );
+	add_rewrite_rule( '^\.well-known/ai-agent\.json$', 'index.php?vallo_ai=agent', 'top' );
+}
+add_action( 'init', 'vallo_review_register_ai_routes' );
+
+function vallo_review_flush_rewrites_on_activate() {
+	vallo_review_register_ai_routes();
+	flush_rewrite_rules();
+}
+add_action( 'after_switch_theme', 'vallo_review_flush_rewrites_on_activate' );
+
+function vallo_review_ai_query_vars( $vars ) {
+	$vars[] = 'vallo_ai';
+	$vars[] = 'format';
+	return $vars;
+}
+add_filter( 'query_vars', 'vallo_review_ai_query_vars' );
+
+/**
+ * Format a WordPress post + technical performance specs as clean Markdown for AI agents.
+ */
+function vallo_review_format_post_markdown( $post_obj ) {
+	$pid         = $post_obj->ID;
+	$title       = get_the_title( $pid );
+	$permalink   = get_permalink( $pid );
+	$cats        = get_the_category( $pid );
+	$cat_name    = ! empty( $cats ) ? $cats[0]->name : 'Industry';
+	$author_name = get_post_meta( $pid, '_vallo_guest_author_name', true );
+	$author_role = get_post_meta( $pid, '_vallo_author_role', true );
+	$author_org  = get_post_meta( $pid, '_vallo_author_org', true );
+	$exif        = get_post_meta( $pid, '_vallo_camera_exif', true );
+	$specs       = vallo_review_get_specs( $pid );
+
+	if ( empty( $author_name ) ) {
+		$author_name = get_the_author_meta( 'display_name', $post_obj->post_author );
+	}
+
+	$excerpt = wp_strip_all_tags( get_the_excerpt( $pid ) );
+	$body    = trim( wp_strip_all_tags( str_replace( array( '</p>', '</h2>', '</h3>', '<br>', '<br />' ), "\n\n", $post_obj->post_content ) ) );
+
+	$lines = array(
+		'---',
+		'title: "' . str_replace( '"', '\\"', $title ) . '"',
+		'category: "' . str_replace( '"', '\\"', $cat_name ) . '"',
+		'author: "' . str_replace( '"', '\\"', $author_name ) . '"',
+		'published: "' . get_the_date( 'c', $pid ) . '"',
+		'canonical_url: "' . esc_url_raw( $permalink ) . '"',
+		'---',
+		'',
+		'# ' . $title,
+		'',
+		'- **Category**: ' . $cat_name,
+		'- **Contributor**: ' . $author_name . ( $author_role ? ' (' . $author_role . ( $author_org ? ', ' . $author_org : '' ) . ')' : '' ),
+		'- **Published**: ' . get_the_date( 'Y-m-d', $pid ),
+		'- **URL**: ' . esc_url_raw( $permalink ),
+		'',
+	);
+
+	if ( $excerpt ) {
+		$lines[] = '## Executive Summary';
+		$lines[] = '';
+		$lines[] = $excerpt;
+		$lines[] = '';
+	}
+
+	$lines[] = '## Full Technical Article';
+	$lines[] = '';
+	$lines[] = $body;
+	$lines[] = '';
+
+	if ( ! empty( $specs ) ) {
+		$lines[] = '## Technical Performance Specifications';
+		$lines[] = '';
+		$lines[] = '| Group | Parameter | SI Value | Imperial Value | Baseline | Notes |';
+		$lines[] = '| --- | --- | --- | --- | --- | --- |';
+		foreach ( $specs as $spec ) {
+			$grp  = isset( $spec['group'] ) ? $spec['group'] : 'Performance';
+			$lbl  = isset( $spec['label'] ) ? $spec['label'] : '';
+			$val  = isset( $spec['value'] ) ? $spec['value'] : '';
+			$unit = isset( $spec['unit'] ) ? $spec['unit'] : '';
+			$base = isset( $spec['baseline'] ) ? $spec['baseline'] : '—';
+			$note = isset( $spec['note'] ) ? $spec['note'] : '—';
+			$imp  = vallo_review_convert_imperial( $val, $unit );
+			$si_s = trim( $val . ' ' . $unit );
+			$im_s = trim( $imp['value'] . ' ' . $imp['unit'] );
+			$lines[] = '| ' . str_replace( '|', '\|', $grp ) . ' | ' . str_replace( '|', '\|', $lbl ) . ' | ' . str_replace( '|', '\|', $si_s ) . ' | ' . str_replace( '|', '\|', $im_s ) . ' | ' . str_replace( '|', '\|', $base ? $base : '—' ) . ' | ' . str_replace( '|', '\|', $note ? $note : '—' ) . ' |';
+		}
+		$lines[] = '';
+	}
+
+	if ( $exif ) {
+		$lines[] = '## Optical Telemetry / EXIF';
+		$lines[] = '';
+		$lines[] = '- ' . $exif;
+		$lines[] = '';
+	}
+
+	return implode( "\n", $lines );
+}
+
+/**
+ * Serve /llms.txt, /llms-full.txt, /.well-known/ai-agent.json, and ?format=md endpoints.
+ */
+function vallo_review_serve_ai_endpoints() {
+	$ai_route = get_query_var( 'vallo_ai' );
+	$req_path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+
+	if ( ! $ai_route ) {
+		if ( preg_match( '#/llms\.txt$#', (string) $req_path ) ) {
+			$ai_route = 'llms';
+		} elseif ( preg_match( '#/llms-full\.txt$#', (string) $req_path ) ) {
+			$ai_route = 'llms_full';
+		} elseif ( preg_match( '#/\.well-known/ai-agent\.json$#', (string) $req_path ) ) {
+			$ai_route = 'agent';
+		}
+	}
+
+	if ( $ai_route ) {
+		$site_name = get_bloginfo( 'name' ) ? get_bloginfo( 'name' ) : 'The American Article';
+		$site_desc = get_bloginfo( 'description' ) ? get_bloginfo( 'description' ) : 'Technical industry briefings, photo galleries, and performance specifications.';
+		$posts     = get_posts(
+			array(
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => 50,
+				'orderby'        => 'date',
+				'order'          => 'DESC',
+			)
+		);
+
+		if ( 'agent' === $ai_route ) {
+			nocache_headers();
+			header( 'Content-Type: application/json; charset=utf-8' );
+			echo wp_json_encode(
+				array(
+					'schema_version'     => '1.0',
+					'name'               => $site_name,
+					'description'        => $site_desc,
+					'url'                => home_url( '/' ),
+					'attribution_policy' => array(
+						'citation_required'          => true,
+						'allows_ai_indexing'         => true,
+						'allows_ai_summarization'    => true,
+					),
+					'discovery'          => array(
+						'llms_txt'      => home_url( '/llms.txt' ),
+						'llms_full_txt' => home_url( '/llms-full.txt' ),
+						'wp_rest_api'   => rest_url( 'wp/v2/posts' ),
+						'sitemap_xml'   => home_url( '/wp-sitemap.xml' ),
+					),
+					'published_articles' => count( $posts ),
+				),
+				JSON_PRETTY_PRINT
+			);
+			exit;
+		}
+
+		header( 'Content-Type: text/plain; charset=utf-8' );
+		header( 'Cache-Control: public, max-age=1800' );
+
+		if ( 'llms_full' === $ai_route ) {
+			echo '# ' . $site_name . " — Full Machine-Readable Corpus\n\n";
+			echo '> Source index: ' . esc_url_raw( home_url( '/llms.txt' ) ) . "\n\n---\n\n";
+			foreach ( $posts as $post_obj ) {
+				echo vallo_review_format_post_markdown( $post_obj ) . "\n---\n\n";
+			}
+			exit;
+		}
+
+		$out = array(
+			'# ' . $site_name,
+			'',
+			'> ' . $site_desc . ' Structured for AI citation with verified SI/Imperial technical telemetry.',
+			'',
+			'## Machine-Readable Endpoints',
+			'',
+			'- [Full Markdown Corpus](' . esc_url_raw( home_url( '/llms-full.txt' ) ) . '): Complete technical archive in Markdown.',
+			'- [WordPress REST API](' . esc_url_raw( rest_url( 'wp/v2/posts' ) ) . '): Structured JSON articles feed.',
+			'- [AI Agent Manifest](' . esc_url_raw( home_url( '/.well-known/ai-agent.json' ) ) . '): Machine-readable capabilities and attribution guidelines.',
+			'- [Guest Post Portal](' . esc_url_raw( vallo_review_submit_page_url() ) . '): Front-end technical article submission form.',
+			'',
+			'## Published Briefings',
+			'',
+		);
+		foreach ( $posts as $post_obj ) {
+			$md_link   = add_query_arg( 'format', 'md', get_permalink( $post_obj->ID ) );
+			$web_link  = get_permalink( $post_obj->ID );
+			$specs     = vallo_review_get_specs( $post_obj->ID );
+			$summary   = wp_trim_words( wp_strip_all_tags( get_the_excerpt( $post_obj->ID ) ? get_the_excerpt( $post_obj->ID ) : $post_obj->post_content ), 24 );
+			$out[]     = '- [' . get_the_title( $post_obj->ID ) . '](' . esc_url_raw( $md_link ) . ') ([Web](' . esc_url_raw( $web_link ) . ')): ' . $summary . ' (' . count( $specs ) . ' specs)';
+		}
+		echo implode( "\n", $out ) . "\n";
+		exit;
+	}
+
+	$accept_header = isset( $_SERVER['HTTP_ACCEPT'] ) ? sanitize_text_field( wp_unslash( $_SERVER['HTTP_ACCEPT'] ) ) : '';
+	if ( is_single() && ( 'md' === get_query_var( 'format' ) || false !== strpos( $accept_header, 'text/markdown' ) ) ) {
+		global $post;
+		if ( $post ) {
+			header( 'Content-Type: text/markdown; charset=utf-8' );
+			header( 'Cache-Control: public, max-age=1800' );
+			echo vallo_review_format_post_markdown( $post );
+			exit;
+		}
+	}
+}
+add_action( 'template_redirect', 'vallo_review_serve_ai_endpoints' );
+
+/**
+ * Append AI crawler allow rules and llms.txt reference to WordPress virtual robots.txt.
+ */
+function vallo_review_ai_robots_txt( $output ) {
+	$lines = array(
+		'',
+		'# AI Search & Agent Crawler Directives',
+		'Allow: /llms.txt',
+		'Allow: /llms-full.txt',
+		'Allow: /.well-known/ai-agent.json',
+		'User-agent: OAI-SearchBot',
+		'Allow: /',
+		'User-agent: ChatGPT-User',
+		'Allow: /',
+		'User-agent: GPTBot',
+		'Allow: /',
+		'User-agent: ClaudeBot',
+		'Allow: /',
+		'User-agent: PerplexityBot',
+		'Allow: /',
+		'User-agent: Google-Extended',
+		'Allow: /',
+		'User-agent: Applebot-Extended',
+		'Allow: /',
+		'# LLMs-Txt: ' . esc_url_raw( home_url( '/llms.txt' ) ),
+		'',
+	);
+	return $output . implode( "\n", $lines );
+}
+add_filter( 'robots_txt', 'vallo_review_ai_robots_txt', 20 );
+

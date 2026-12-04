@@ -45,11 +45,11 @@ get_header();
 				<article <?php post_class( 'vr-card' ); ?>>
 					<a class="vr-card-media" href="<?php the_permalink(); ?>">
 						<?php if ( $img ) : ?>
-							<img src="<?php echo esc_url( $img ); ?>" alt="<?php the_title_attribute(); ?>">
+							<img src="<?php echo esc_url( $img ); ?>" alt="<?php the_title_attribute(); ?>" width="800" height="600" loading="lazy" decoding="async">
 						<?php endif; ?>
 					</a>
 					<div class="vr-meta">
-						<span class="vr-kicker"><?php echo esc_html( $cname ); ?></span> · <?php echo esc_html( get_the_date( 'M j, Y' ) ); ?>
+						<span class="vr-kicker"><?php echo esc_html( $cname ); ?></span> · <time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date( 'M j, Y' ) ); ?></time>
 					</div>
 					<h2 class="vr-card-title">
 						<a href="<?php the_permalink(); ?>"><?php the_title(); ?></a>

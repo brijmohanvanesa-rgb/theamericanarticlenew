@@ -85,21 +85,31 @@ export function ArticleReader({
   return (
     <article className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
       {/* Breadcrumb & Actions */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-stone-200 dark:border-stone-800 pb-4">
-        <button
-          type="button"
-          onClick={onBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-stone-600 dark:text-stone-400 hover:text-[#141414] dark:hover:text-[#F3F3EF] transition-colors cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Magazine</span>
-        </button>
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-4">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-xs sm:text-sm text-stone-600 dark:text-stone-400 min-w-0">
+          <button
+            type="button"
+            onClick={onBack}
+            className="inline-flex items-center gap-1.5 font-medium hover:text-[#141414] dark:hover:text-[#F3F3EF] transition-colors shrink-0 cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Magazine</span>
+          </button>
+          <span aria-hidden="true">/</span>
+          <span className="font-medium text-[#4B5918] dark:text-[#D4DC7A] shrink-0">
+            {post.category}
+          </span>
+          <span aria-hidden="true" className="hidden sm:inline">/</span>
+          <span className="hidden sm:inline truncate text-stone-500 dark:text-stone-400">
+            {post.title}
+          </span>
+        </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2 sm:gap-3">
           <button
             type="button"
             onClick={() => onComparePost(post.id)}
-            className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-stone-300 dark:border-stone-700 hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[40px] px-3.5 py-1.5 text-xs font-medium rounded-md border border-stone-300 dark:border-stone-700 hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <GitCompare className="w-3.5 h-3.5" />
             <span>Compare Benchmark</span>
@@ -107,7 +117,7 @@ export function ArticleReader({
           <button
             type="button"
             onClick={handleDownloadCsv}
-            className="px-3.5 py-1.5 text-xs font-medium rounded-md border border-stone-300 dark:border-stone-700 hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
+            className="min-h-[40px] px-3.5 py-1.5 text-xs font-medium rounded-md border border-stone-300 dark:border-stone-700 hover:border-[#6E7F26] dark:hover:border-[#D4DC7A] inline-flex items-center gap-1.5 transition-colors cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
             <span>Export CSV</span>
@@ -122,7 +132,7 @@ export function ArticleReader({
             {post.category}
           </span>
           <span aria-hidden="true">·</span>
-          <span>{post.publishedAt}</span>
+          <time dateTime={post.publishedIso}>{post.publishedAt}</time>
           <span aria-hidden="true">·</span>
           <span>{post.readMinutes} min read</span>
         </div>
@@ -155,6 +165,11 @@ export function ArticleReader({
                   alt={activePlate.caption}
                   title={activePlate.title}
                   category={post.category}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
+                  width={1200}
+                  height={675}
                   className="w-full h-full object-cover"
                 />
               ) : (

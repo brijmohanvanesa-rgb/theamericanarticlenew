@@ -6,6 +6,11 @@ interface EditorialImageProps {
   title?: string;
   category?: string;
   className?: string;
+  loading?: 'eager' | 'lazy';
+  decoding?: 'sync' | 'async' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
+  width?: number;
+  height?: number;
 }
 
 export function EditorialImage({
@@ -14,6 +19,11 @@ export function EditorialImage({
   title,
   category,
   className = '',
+  loading = 'lazy',
+  decoding = 'async',
+  fetchPriority = 'auto',
+  width,
+  height,
 }: EditorialImageProps) {
   const [hasError, setHasError] = useState(false);
 
@@ -39,6 +49,11 @@ export function EditorialImage({
     <img
       src={src}
       alt={alt}
+      width={width}
+      height={height}
+      loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={className}
