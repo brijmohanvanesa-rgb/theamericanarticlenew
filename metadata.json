@@ -1,0 +1,6 @@
+{
+  "name": "Vallo Review",
+  "description": "Independent industry guest-post magazine featuring high-resolution photo galleries and detailed technical performance specifications for engineers and enthusiasts.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,11 +1,22 @@
-<div align="center">
+# Vallo Review — Industry Guest-Post & Technical Specification Theme
 
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
+Editorial magazine and guest-post publishing theme built with React, TypeScript, Tailwind CSS v4, Vite, and Express.
 
-  <h1>Built with AI Studio</h2>
+## Features
+- Multi-tier editorial front page (Top Briefing Strip, Featured Lead Split + Secondary Grid, Photo Gallery Highlights, Latest Articles with Load More)
+- Industry category filtering, search, sorting, and Light/Dark mode
+- Multi-frame Photo & CAD Schematic Galleries with EXIF telemetry and Fullscreen Lightbox
+- Detailed Technical Performance Specifications with SI Metric / Imperial unit toggle, baseline deltas, CSV export, and side-by-side Benchmark Comparator
+- End-to-end Guest Post submission and reader Technical Discussion persisted to `data/posts.json`
 
-  <p>The fastest path from prompt to production with Gemini.</p>
+## Local Setup
+```bash
+npm install
+npm run dev
+```
 
-  <a href="https://aistudio.google.com/apps">Start building</a>
-
-</div>
+## Production Build
+```bash
+npm run build
+NODE_ENV=production npm start
+```
