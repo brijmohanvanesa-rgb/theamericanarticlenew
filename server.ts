@@ -340,7 +340,10 @@ async function startServer() {
       ].join('\n');
 
       execFileSync('python3', ['-c', pyScript, wpThemeDir, tmpZip]);
-      res.download(tmpZip, 'vallo-review-wp-theme.zip', () => {
+      res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+      res.setHeader('Pragma', 'no-cache');
+      res.setHeader('Expires', '0');
+      res.download(tmpZip, 'the-american-article-wp-theme-v1.2.0.zip', () => {
         fs.rmSync(tmpZip, { force: true });
       });
     } catch {

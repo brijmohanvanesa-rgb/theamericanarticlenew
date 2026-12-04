@@ -1,19 +1,19 @@
-=== Vallo Review ===
-Contributors: valloreview
+=== The American Article ===
+Contributors: theamericanarticle
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Editorial industry magazine & guest-post WordPress theme featuring photo galleries, EXIF telemetry, and technical performance specification sheets.
+Editorial industry magazine & guest-post WordPress theme featuring photo galleries, EXIF telemetry, technical performance specification sheets, SEO/Web Vitals speed optimizations, and AI agent endpoints.
 
 == Installation ==
 
 1. Log in to your WordPress Dashboard.
 2. Navigate to Appearance -> Themes -> Add New -> Upload Theme.
-3. Choose vallo-review-wp-theme.zip and click Install Now.
+3. Choose the-american-article-wp-theme-v1.2.0.zip and click Install Now.
 4. Click Activate once installation finishes.
 
 == Guest Post Submission Page Setup ==

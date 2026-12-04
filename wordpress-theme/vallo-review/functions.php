@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VALLO_REVIEW_VERSION', '1.0.0' );
+define( 'VALLO_REVIEW_VERSION', '1.2.0' );
 
 /**
  * Theme setup.
