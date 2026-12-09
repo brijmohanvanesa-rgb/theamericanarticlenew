@@ -16,7 +16,13 @@ import {
   validateGuestPostInput,
 } from './editorial';
 import { SEED_POSTS } from '../data/seedPosts';
-import { ADSENSE_SLOTS, buildAdsTxtContent, getAdSlotSpec } from './adsense';
+import {
+  ADSENSE_SLOTS,
+  buildAdsTxtContent,
+  getAdSlotSpec,
+  hasValidAdSensePublisher,
+  isAdSenseSlotActive,
+} from './adsense';
 import type { GuestPost, GuestPostInput, TechnicalSpec } from '../types/editorial';
 
 const sampleSpec: TechnicalSpec = {
@@ -339,6 +345,29 @@ test('adsense.ts defines all 5 CLS-safe placements and formats ads.txt cleanly',
     'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n'
   );
   assert.ok(buildAdsTxtContent('').includes('# Google AdSense ads.txt'));
+
+  assert.equal(hasValidAdSensePublisher('ca-pub-1234567890123456'), true);
+  assert.equal(hasValidAdSensePublisher(''), false);
+
+  // Hidden by default when unconfigured or explicitly unapproved
+  assert.equal(isAdSenseSlotActive({ clientId: '', slotId: '' }), false);
+  assert.equal(
+    isAdSenseSlotActive({
+      clientId: 'ca-pub-1234567890123456',
+      slotId: '1234567890',
+      approvedFlag: 'false',
+    }),
+    false
+  );
+  // Active once approved with valid client and slot IDs
+  assert.equal(
+    isAdSenseSlotActive({
+      clientId: 'ca-pub-1234567890123456',
+      slotId: '1234567890',
+      approvedFlag: 'true',
+    }),
+    true
+  );
 });
 
 test('INDUSTRY_CATEGORIES and SEED_POSTS include all 8 newly added editorial categories', () => {

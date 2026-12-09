@@ -12,6 +12,7 @@ import type {
   UnitSystem,
 } from './types/editorial';
 import { filterAndSortPosts } from './utils/editorial';
+import { hasValidAdSensePublisher } from './utils/adsense';
 import { applyDocumentSeo, buildPageSeoMeta } from './utils/seo';
 
 const ArticleReader = lazy(() =>
@@ -98,6 +99,23 @@ export default function App() {
       window.localStorage.setItem('vallo-dark-mode', '0');
     }
   }, [isDark]);
+
+  // Inject Google AdSense verification script in <head> when publisher ID is provided,
+  // allowing AdSense approval checks while visual ad slots remain hidden until activated.
+  useEffect(() => {
+    const clientId =
+      (import.meta.env.VITE_ADSENSE_CLIENT as string | undefined)?.trim() || '';
+    if (!hasValidAdSensePublisher(clientId)) return;
+    if (document.querySelector(`script[data-adsense-client="${clientId}"]`)) return;
+    const script = document.createElement('script');
+    script.async = true;
+    script.crossOrigin = 'anonymous';
+    script.src = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${encodeURIComponent(
+      clientId
+    )}`;
+    script.setAttribute('data-adsense-client', clientId);
+    document.head.appendChild(script);
+  }, []);
 
   useEffect(() => {
     let cancelled = false;

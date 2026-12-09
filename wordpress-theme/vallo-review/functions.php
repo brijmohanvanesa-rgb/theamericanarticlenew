@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VALLO_REVIEW_VERSION', '1.5.0' );
+define( 'VALLO_REVIEW_VERSION', '1.6.0' );
 
 /**
  * Theme setup.
@@ -886,6 +886,23 @@ function vallo_review_adsense_customizer( $wp_customize ) {
 	);
 
 	$wp_customize->add_setting(
+		'vallo_adsense_enabled',
+		array(
+			'default'           => false,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'vallo_adsense_enabled',
+		array(
+			'label'       => __( 'Activate Google AdSense Ad Areas (check after AdSense site approval)', 'vallo-review' ),
+			'description' => __( 'Leave unchecked during AdSense review so ad boxes stay hidden while your head tag and /ads.txt remain active.', 'vallo-review' ),
+			'section'     => 'vallo_adsense_section',
+			'type'        => 'checkbox',
+		)
+	);
+
+	$wp_customize->add_setting(
 		'vallo_adsense_publisher_id',
 		array(
 			'default'           => '',
@@ -905,14 +922,14 @@ function vallo_review_adsense_customizer( $wp_customize ) {
 	$wp_customize->add_setting(
 		'vallo_adsense_show_guides',
 		array(
-			'default'           => true,
+			'default'           => false,
 			'sanitize_callback' => 'rest_sanitize_boolean',
 		)
 	);
 	$wp_customize->add_control(
 		'vallo_adsense_show_guides',
 		array(
-			'label'   => __( 'Show reserved AdSense layout boxes before Slot IDs are entered', 'vallo-review' ),
+			'label'   => __( 'Preview empty AdSense slot boxes before Slot IDs are entered', 'vallo-review' ),
 			'section' => 'vallo_adsense_section',
 			'type'    => 'checkbox',
 		)
@@ -983,13 +1000,18 @@ function vallo_review_get_ad_slot_html( $placement ) {
 		return '';
 	}
 	$cfg         = $slots[ $placement ];
+	$ads_enabled = (bool) get_theme_mod( 'vallo_adsense_enabled', false );
 	$pub_id      = trim( (string) get_theme_mod( 'vallo_adsense_publisher_id', '' ) );
 	$slot_id     = trim( (string) get_theme_mod( $cfg['setting_key'], '' ) );
-	$show_guides = (bool) get_theme_mod( 'vallo_adsense_show_guides', true );
+	$show_guides = (bool) get_theme_mod( 'vallo_adsense_show_guides', false );
 	$has_widget  = is_active_sidebar( $cfg['sidebar_id'] );
 	$has_live_ad = preg_match( '/^ca-pub-\d{10,20}$/', $pub_id ) && preg_match( '/^\d{6,15}$/', $slot_id );
 
-	if ( ! $has_widget && ! $has_live_ad && ! $show_guides ) {
+	if ( ! $ads_enabled ) {
+		if ( ! $show_guides ) {
+			return '';
+		}
+	} elseif ( ! $has_widget && ! $has_live_ad && ! $show_guides ) {
 		return '';
 	}
 

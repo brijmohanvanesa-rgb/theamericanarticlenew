@@ -359,7 +359,7 @@ async function startServer() {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');
       res.setHeader('Expires', '0');
-      res.download(tmpZip, 'the-american-article-wp-theme-v1.5.0.zip', () => {
+      res.download(tmpZip, 'the-american-article-wp-theme-v1.6.0.zip', () => {
         fs.rmSync(tmpZip, { force: true });
       });
     } catch {

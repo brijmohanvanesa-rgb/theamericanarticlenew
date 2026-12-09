@@ -241,9 +241,7 @@ export function ArticleReader({
                   {paragraph}
                 </p>
                 {idx === insertAfterIdx && (
-                  <div className="py-4 border-t border-b border-stone-200 dark:border-stone-800">
-                    <AdSenseSlot placement="blog-in-article" className="my-0" />
-                  </div>
+                  <AdSenseSlot placement="blog-in-article" />
                 )}
               </Fragment>
             );

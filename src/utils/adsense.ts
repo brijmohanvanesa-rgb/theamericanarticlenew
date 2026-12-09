@@ -97,6 +97,25 @@ export function getAdSlotSpec(placement: AdPlacementId): AdSlotSpec {
   return ADSENSE_SLOTS[placement];
 }
 
+export function hasValidAdSensePublisher(publisherIdRaw?: string): boolean {
+  return /^ca-pub-\d{10,20}$/.test((publisherIdRaw || '').trim());
+}
+
+export function isAdSenseSlotActive(options: {
+  clientId?: string;
+  slotId?: string;
+  approvedFlag?: string;
+}): boolean {
+  const flag = (options.approvedFlag || '').trim().toLowerCase();
+  if (flag === 'false' || flag === '0' || flag === 'off') {
+    return false;
+  }
+  return (
+    hasValidAdSensePublisher(options.clientId) &&
+    /^\d{6,15}$/.test((options.slotId || '').trim())
+  );
+}
+
 export function buildAdsTxtContent(publisherIdRaw?: string): string {
   const cleaned = (publisherIdRaw || '').trim().replace(/^ca-/, '');
   if (!/^pub-\d{10,20}$/.test(cleaned)) {
