@@ -3,17 +3,17 @@ Contributors: theamericanarticle
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.4.0
+Stable tag: 1.5.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Editorial industry magazine & guest-post WordPress theme featuring photo galleries, EXIF telemetry, technical performance specification sheets, SEO/Web Vitals speed optimizations, and AI agent endpoints.
+Editorial industry magazine & guest-post WordPress theme featuring photo galleries, EXIF telemetry, technical performance specification sheets, SEO/Web Vitals speed optimizations, AI agent endpoints, and CLS-safe Google AdSense placements.
 
 == Installation ==
 
 1. Log in to your WordPress Dashboard.
 2. Navigate to Appearance -> Themes -> Add New -> Upload Theme.
-3. Choose the-american-article-wp-theme-v1.4.0.zip and click Install Now.
+3. Choose the-american-article-wp-theme-v1.5.0.zip and click Install Now.
 4. Click Activate once installation finishes.
 
 == Guest Post Submission Page Setup ==
@@ -36,4 +36,11 @@ Editorial industry magazine & guest-post WordPress theme featuring photo galleri
 2. Single posts support ?format=md and HTTP Accept: text/markdown content negotiation, plus Schema.org TechArticle PropertyValue and SpeakableSpecification markup.
 3. Virtual robots.txt includes allow directives for OAI-SearchBot, ChatGPT-User, GPTBot, ClaudeBot, PerplexityBot, Google-Extended, and Applebot-Extended.
 4. After activating the theme, visit Settings -> Permalinks and click Save Changes once so WordPress registers custom /llms.txt rewrite rules.
+
+== Google AdSense Placements ==
+
+1. Go to Appearance -> Customize -> Google AdSense & Monetization.
+2. Enter your Publisher ID (ca-pub-xxxxxxxxxxxxxxxx) and Ad Slot IDs for Homepage Leaderboard (728x90 / 320x100), Homepage In-Feed (970x90 / 300x250), Blog In-Article Fluid (after paragraph 2), Blog Sidebar Medium Rectangle (300x250), and End-of-Article Responsive.
+3. /ads.txt is automatically served once your Publisher ID is saved. Or paste ad HTML directly into Appearance -> Widgets -> AdSense zones.
+
 

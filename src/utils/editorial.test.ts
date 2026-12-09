@@ -16,6 +16,7 @@ import {
   validateGuestPostInput,
 } from './editorial';
 import { SEED_POSTS } from '../data/seedPosts';
+import { ADSENSE_SLOTS, buildAdsTxtContent, getAdSlotSpec } from './adsense';
 import type { GuestPost, GuestPostInput, TechnicalSpec } from '../types/editorial';
 
 const sampleSpec: TechnicalSpec = {
@@ -313,6 +314,31 @@ test('llms.ts builds valid llms.txt, Markdown article, llms-full.txt, JSON Feed,
   };
   assert.equal(manifest.discovery.llms_txt, `${base}/llms.txt`);
   assert.equal(manifest.metrics_summary.published_articles, 2);
+});
+
+test('adsense.ts defines all 5 CLS-safe placements and formats ads.txt cleanly', () => {
+  const placements = Object.keys(ADSENSE_SLOTS);
+  assert.deepEqual(placements, [
+    'home-top',
+    'home-infeed',
+    'blog-in-article',
+    'blog-sidebar',
+    'blog-bottom',
+  ]);
+
+  const homeTop = getAdSlotSpec('home-top');
+  assert.equal(homeTop.minHeightPx, 90);
+  assert.equal(homeTop.maxWidthPx, 728);
+
+  const sidebar = getAdSlotSpec('blog-sidebar');
+  assert.equal(sidebar.minHeightPx, 250);
+  assert.equal(sidebar.maxWidthPx, 336);
+
+  assert.equal(
+    buildAdsTxtContent('ca-pub-1234567890123456'),
+    'google.com, pub-1234567890123456, DIRECT, f08c47fec0942fa0\n'
+  );
+  assert.ok(buildAdsTxtContent('').includes('# Google AdSense ads.txt'));
 });
 
 test('INDUSTRY_CATEGORIES and SEED_POSTS include all 8 newly added editorial categories', () => {

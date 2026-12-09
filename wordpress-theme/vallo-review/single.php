@@ -140,7 +140,8 @@ while ( have_posts() ) :
 				?>
 			</article>
 
-			<aside class="vr-specs-box" id="vr-specs-sheet" data-post-title="<?php echo esc_attr( get_the_title() ); ?>">
+			<div class="vr-sidebar-stack">
+				<aside class="vr-specs-box" id="vr-specs-sheet" data-post-title="<?php echo esc_attr( get_the_title() ); ?>">
 				<div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;">
 					<div>
 						<span class="vr-spec-group"><?php esc_html_e( 'Verified Telemetry', 'vallo-review' ); ?></span>
@@ -214,9 +215,14 @@ while ( have_posts() ) :
 					</div>
 				<?php endif; ?>
 			</aside>
-		</div>
 
-		<?php
+			<?php vallo_review_render_ad_slot( 'blog-sidebar' ); ?>
+		</div>
+	</div>
+
+	<?php vallo_review_render_ad_slot( 'blog-bottom' ); ?>
+
+	<?php
 		if ( comments_open() || get_comments_number() ) :
 			comments_template();
 		endif;

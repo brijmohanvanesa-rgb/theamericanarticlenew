@@ -63,6 +63,8 @@ get_header();
 			<?php endwhile; ?>
 		</div>
 
+		<?php vallo_review_render_ad_slot( 'home-infeed' ); ?>
+
 		<div style="margin-top:40px;display:flex;justify-content:center;">
 			<?php
 			the_posts_pagination(

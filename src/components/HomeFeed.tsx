@@ -1,6 +1,7 @@
 import { ArrowRight, Camera, Expand } from 'lucide-react';
 import type { GalleryItem, GuestPost, UnitSystem } from '../types/editorial';
 import { formatSpecDisplay, paginatePosts } from '../utils/editorial';
+import { AdSenseSlot } from './AdSenseSlot';
 import { EditorialImage } from './EditorialImage';
 import { TechnicalPlateVisual } from './TechnicalPlateVisual';
 
@@ -97,6 +98,9 @@ export function HomeFeed({
           </div>
         </section>
       )}
+
+      {/* AdSense Zone 1: Homepage Editorial Leaderboard (728x90 Desktop / 320x100 Mobile) */}
+      {isUnfiltered && <AdSenseSlot placement="home-top" />}
 
       {/* 2. Featured Section: Lead 2-Col Split + 4-Col Secondary Strip */}
       {isUnfiltered && leadPost && (
@@ -351,6 +355,9 @@ export function HomeFeed({
         </section>
       )}
 
+      {/* AdSense Zone 2: Homepage In-Feed Banner (970x90 Desktop / 300x250 Mobile) */}
+      {isUnfiltered && <AdSenseSlot placement="home-infeed" />}
+
       {/* 4. Latest Industry Briefings (3-Col Grid + Load More) */}
       <section aria-labelledby="latest-heading" className="space-y-8">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
@@ -471,6 +478,10 @@ export function HomeFeed({
           </>
         )}
       </section>
+
+      {!isUnfiltered && filteredPosts.length > 0 && (
+        <AdSenseSlot placement="home-infeed" />
+      )}
     </div>
   );
 }

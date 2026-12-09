@@ -4,7 +4,7 @@ Theme URI: https://vallomagazine.com/
 Author: The American Article Editorial
 Author URI: https://vallomagazine.com/
 Description: Editorial industry magazine and guest-post WordPress theme featuring high-resolution photo galleries with EXIF telemetry, fullscreen lightbox, dark mode, SI/Imperial performance specification tables, technical SEO, Core Web Vitals speed optimizations, and AI agent endpoints (/llms.txt).
-Version: 1.4.0
+Version: 1.5.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -651,6 +651,88 @@ img {
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: var(--vr-muted);
+}
+
+.vr-sidebar-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* Google AdSense CLS-Safe Containers */
+.vr-ad-wrap {
+  width: 100%;
+  margin: 28px auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.vr-ad-home-top {
+  max-width: 728px;
+}
+
+.vr-ad-home-infeed,
+.vr-ad-blog-bottom {
+  max-width: 970px;
+}
+
+.vr-ad-blog-in-article {
+  max-width: 728px;
+  padding: 18px 0;
+  border-top: 1px solid var(--vr-border);
+  border-bottom: 1px solid var(--vr-border);
+}
+
+.vr-ad-blog-sidebar {
+  max-width: 336px;
+  margin: 0 auto;
+}
+
+.vr-ad-meta {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+  font-size: 0.625rem;
+  color: var(--vr-muted);
+}
+
+.vr-ad-label {
+  font-family: var(--vr-font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.vr-ad-box {
+  width: 100%;
+  border: 1px dashed var(--vr-border);
+  background: var(--vr-surface);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 16px;
+  overflow: hidden;
+  text-align: center;
+}
+
+.vr-ad-placeholder {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.75rem;
+  color: var(--vr-muted);
+}
+
+.vr-ad-placeholder strong {
+  color: var(--vr-ink);
+  font-weight: 600;
+}
+
+.vr-ad-placeholder span {
+  font-size: 0.6875rem;
 }
 
 /* Lightbox Modal */

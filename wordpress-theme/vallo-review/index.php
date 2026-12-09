@@ -82,6 +82,8 @@ get_header();
 					</article>
 				<?php endforeach; ?>
 			</section>
+
+			<?php vallo_review_render_ad_slot( 'home-top' ); ?>
 		<?php endif; ?>
 
 		<?php if ( ! is_paged() && $featured_lead ) : ?>
@@ -268,6 +270,8 @@ get_header();
 					<?php endforeach; ?>
 				</div>
 			</section>
+
+			<?php vallo_review_render_ad_slot( 'home-infeed' ); ?>
 		<?php endif; ?>
 
 		<!-- Latest Articles 3-Column Archive -->

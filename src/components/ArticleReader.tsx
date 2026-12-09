@@ -1,5 +1,5 @@
 import { ArrowLeft, Download, Expand, GitCompare, MessageSquare } from 'lucide-react';
-import { useState } from 'react';
+import { Fragment, useState } from 'react';
 import type { GalleryItem, GuestPost, UnitSystem } from '../types/editorial';
 import {
   calculateBenchmarkDelta,
@@ -7,6 +7,7 @@ import {
   formatSpecDisplay,
   validateCommentInput,
 } from '../utils/editorial';
+import { AdSenseSlot } from './AdSenseSlot';
 import { EditorialImage } from './EditorialImage';
 import { TechnicalPlateVisual } from './TechnicalPlateVisual';
 
@@ -228,27 +229,37 @@ export function ArticleReader({
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
         {/* Main Narrative Column */}
         <div className="lg:col-span-7 space-y-6">
-          {post.paragraphs.map((paragraph, idx) => (
-            <p
-              key={idx}
-              className={`text-base leading-[1.8] text-stone-800 dark:text-stone-200 ${
-                idx === 0 ? 'editorial-dropcap' : ''
-              }`}
-            >
-              {paragraph}
-            </p>
-          ))}
+          {post.paragraphs.map((paragraph, idx) => {
+            const insertAfterIdx = post.paragraphs.length >= 2 ? 1 : 0;
+            return (
+              <Fragment key={idx}>
+                <p
+                  className={`text-base leading-[1.8] text-stone-800 dark:text-stone-200 ${
+                    idx === 0 ? 'editorial-dropcap' : ''
+                  }`}
+                >
+                  {paragraph}
+                </p>
+                {idx === insertAfterIdx && (
+                  <div className="py-4 border-t border-b border-stone-200 dark:border-stone-800">
+                    <AdSenseSlot placement="blog-in-article" className="my-0" />
+                  </div>
+                )}
+              </Fragment>
+            );
+          })}
 
           <blockquote className="my-8 py-6 border-t border-b border-stone-200 dark:border-stone-800 font-serif italic text-xl sm:text-2xl leading-relaxed text-[#141414] dark:text-[#F3F3EF]">
             “{post.pullQuote}”
           </blockquote>
         </div>
 
-        {/* Technical Performance Specifications Column */}
-        <aside
-          aria-labelledby="specs-sheet-heading"
-          className="lg:col-span-5 bg-stone-50 dark:bg-[#171815] border border-stone-200 dark:border-stone-800 rounded-xl p-6 space-y-5"
-        >
+        {/* Technical Performance Specifications + Sidebar Ad Column */}
+        <div className="lg:col-span-5 space-y-6">
+          <aside
+            aria-labelledby="specs-sheet-heading"
+            className="bg-stone-50 dark:bg-[#171815] border border-stone-200 dark:border-stone-800 rounded-xl p-6 space-y-5"
+          >
           <div className="flex items-center justify-between gap-3 border-b border-stone-200 dark:border-stone-800 pb-3">
             <div>
               <h2
@@ -318,8 +329,14 @@ export function ArticleReader({
               );
             })}
           </dl>
-        </aside>
+          </aside>
+
+          <AdSenseSlot placement="blog-sidebar" />
+        </div>
       </div>
+
+      {/* End-of-Article Responsive AdSense Unit */}
+      <AdSenseSlot placement="blog-bottom" />
 
       {/* Enthusiast Engineering Discussion */}
       <section

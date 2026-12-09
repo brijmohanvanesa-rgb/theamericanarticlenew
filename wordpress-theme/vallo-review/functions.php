@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VALLO_REVIEW_VERSION', '1.4.0' );
+define( 'VALLO_REVIEW_VERSION', '1.5.0' );
 
 /**
  * Theme setup.
@@ -798,4 +798,269 @@ function vallo_review_ai_robots_txt( $output ) {
 	return $output . implode( "\n", $lines );
 }
 add_filter( 'robots_txt', 'vallo_review_ai_robots_txt', 20 );
+
+/**
+ * Google AdSense Technical Compliance: Customizer Settings, Widget Areas, /ads.txt, & Zero-CLS Slots.
+ */
+function vallo_review_adsense_slots_config() {
+	return array(
+		'home-top'        => array(
+			'title'       => __( 'Homepage Leaderboard', 'vallo-review' ),
+			'desktop'     => '728 × 90 px',
+			'mobile'      => '320 × 100 px',
+			'min_height'  => 90,
+			'format'      => 'auto',
+			'layout'      => '',
+			'setting_key' => 'vallo_adsense_slot_home_top',
+			'sidebar_id'  => 'vr-ad-home-top',
+		),
+		'home-infeed'     => array(
+			'title'       => __( 'Homepage In-Feed Banner', 'vallo-review' ),
+			'desktop'     => '970 × 90 px',
+			'mobile'      => '300 × 250 px',
+			'min_height'  => 100,
+			'format'      => 'auto',
+			'layout'      => '',
+			'setting_key' => 'vallo_adsense_slot_home_infeed',
+			'sidebar_id'  => 'vr-ad-home-infeed',
+		),
+		'blog-in-article' => array(
+			'title'       => __( 'In-Article Fluid Unit', 'vallo-review' ),
+			'desktop'     => 'Fluid · min 250 px',
+			'mobile'      => '300 × 250 px',
+			'min_height'  => 250,
+			'format'      => 'fluid',
+			'layout'      => 'in-article',
+			'setting_key' => 'vallo_adsense_slot_blog_in_article',
+			'sidebar_id'  => 'vr-ad-blog-in-article',
+		),
+		'blog-sidebar'    => array(
+			'title'       => __( 'Blog Spec Column Rectangle', 'vallo-review' ),
+			'desktop'     => '300 × 250 px',
+			'mobile'      => '300 × 250 px',
+			'min_height'  => 250,
+			'format'      => 'auto',
+			'layout'      => '',
+			'setting_key' => 'vallo_adsense_slot_blog_sidebar',
+			'sidebar_id'  => 'vr-ad-blog-sidebar',
+		),
+		'blog-bottom'     => array(
+			'title'       => __( 'End-of-Article Responsive Unit', 'vallo-review' ),
+			'desktop'     => '728 × 90 px / Auto',
+			'mobile'      => '300 × 250 px',
+			'min_height'  => 120,
+			'format'      => 'auto',
+			'layout'      => '',
+			'setting_key' => 'vallo_adsense_slot_blog_bottom',
+			'sidebar_id'  => 'vr-ad-blog-bottom',
+		),
+	);
+}
+
+function vallo_review_register_adsense_widgets() {
+	$slots = vallo_review_adsense_slots_config();
+	foreach ( $slots as $cfg ) {
+		register_sidebar(
+			array(
+				'name'          => sprintf( __( 'AdSense: %s', 'vallo-review' ), $cfg['title'] ),
+				'id'            => $cfg['sidebar_id'],
+				'description'   => sprintf( __( 'Recommended size: %1$s (Mobile: %2$s).', 'vallo-review' ), $cfg['desktop'], $cfg['mobile'] ),
+				'before_widget' => '<div class="vr-ad-widget">',
+				'after_widget'  => '</div>',
+				'before_title'  => '<span class="screen-reader-text">',
+				'after_title'   => '</span>',
+			)
+		);
+	}
+}
+add_action( 'widgets_init', 'vallo_review_register_adsense_widgets' );
+
+function vallo_review_adsense_customizer( $wp_customize ) {
+	$wp_customize->add_section(
+		'vallo_adsense_section',
+		array(
+			'title'       => __( 'Google AdSense & Monetization', 'vallo-review' ),
+			'description' => __( 'Configure your Google AdSense Publisher ID (ca-pub-xxxxxxxxxxxxxxxx) and Ad Slot IDs. Reserved CLS-safe frames follow Better Ads & Core Web Vitals guidelines.', 'vallo-review' ),
+			'priority'    => 130,
+		)
+	);
+
+	$wp_customize->add_setting(
+		'vallo_adsense_publisher_id',
+		array(
+			'default'           => '',
+			'sanitize_callback' => 'sanitize_text_field',
+		)
+	);
+	$wp_customize->add_control(
+		'vallo_adsense_publisher_id',
+		array(
+			'label'       => __( 'AdSense Publisher ID (ca-pub-...)', 'vallo-review' ),
+			'section'     => 'vallo_adsense_section',
+			'type'        => 'text',
+			'input_attrs' => array( 'placeholder' => 'ca-pub-0000000000000000' ),
+		)
+	);
+
+	$wp_customize->add_setting(
+		'vallo_adsense_show_guides',
+		array(
+			'default'           => true,
+			'sanitize_callback' => 'rest_sanitize_boolean',
+		)
+	);
+	$wp_customize->add_control(
+		'vallo_adsense_show_guides',
+		array(
+			'label'   => __( 'Show reserved AdSense layout boxes before Slot IDs are entered', 'vallo-review' ),
+			'section' => 'vallo_adsense_section',
+			'type'    => 'checkbox',
+		)
+	);
+
+	foreach ( vallo_review_adsense_slots_config() as $cfg ) {
+		$wp_customize->add_setting(
+			$cfg['setting_key'],
+			array(
+				'default'           => '',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+		$wp_customize->add_control(
+			$cfg['setting_key'],
+			array(
+				'label'       => sprintf( __( '%1$s Slot ID (%2$s)', 'vallo-review' ), $cfg['title'], $cfg['desktop'] ),
+				'section'     => 'vallo_adsense_section',
+				'type'        => 'text',
+				'input_attrs' => array( 'placeholder' => '1234567890' ),
+			)
+		);
+	}
+}
+add_action( 'customize_register', 'vallo_review_adsense_customizer' );
+
+/**
+ * Load Google AdSense Auto-Ads / script asynchronously when Publisher ID is configured.
+ */
+function vallo_review_adsense_head_script() {
+	$pub_id = trim( (string) get_theme_mod( 'vallo_adsense_publisher_id', '' ) );
+	if ( preg_match( '/^ca-pub-\d{10,20}$/', $pub_id ) ) {
+		printf(
+			"<script async src=\"https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=%s\" crossorigin=\"anonymous\"></script>\n",
+			esc_attr( $pub_id )
+		);
+	}
+}
+add_action( 'wp_head', 'vallo_review_adsense_head_script', 20 );
+
+/**
+ * Serve dynamic /ads.txt when AdSense Publisher ID is configured in Customizer.
+ */
+function vallo_review_serve_ads_txt() {
+	$req_path = isset( $_SERVER['REQUEST_URI'] ) ? wp_parse_url( sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ), PHP_URL_PATH ) : '';
+	if ( ! preg_match( '#/ads\.txt$#', (string) $req_path ) ) {
+		return;
+	}
+	$pub_id  = trim( (string) get_theme_mod( 'vallo_adsense_publisher_id', '' ) );
+	$cleaned = preg_replace( '/^ca-/', '', $pub_id );
+	header( 'Content-Type: text/plain; charset=utf-8' );
+	header( 'Cache-Control: public, max-age=3600' );
+	if ( preg_match( '/^pub-\d{10,20}$/', (string) $cleaned ) ) {
+		echo 'google.com, ' . esc_html( $cleaned ) . ", DIRECT, f08c47fec0942fa0\n";
+	} else {
+		echo "# Set Google AdSense Publisher ID in Appearance -> Customize -> Google AdSense & Monetization\n";
+	}
+	exit;
+}
+add_action( 'template_redirect', 'vallo_review_serve_ads_txt', 5 );
+
+/**
+ * Render a policy-compliant, zero-CLS Google AdSense container by placement ID.
+ */
+function vallo_review_get_ad_slot_html( $placement ) {
+	$slots = vallo_review_adsense_slots_config();
+	if ( ! isset( $slots[ $placement ] ) ) {
+		return '';
+	}
+	$cfg         = $slots[ $placement ];
+	$pub_id      = trim( (string) get_theme_mod( 'vallo_adsense_publisher_id', '' ) );
+	$slot_id     = trim( (string) get_theme_mod( $cfg['setting_key'], '' ) );
+	$show_guides = (bool) get_theme_mod( 'vallo_adsense_show_guides', true );
+	$has_widget  = is_active_sidebar( $cfg['sidebar_id'] );
+	$has_live_ad = preg_match( '/^ca-pub-\d{10,20}$/', $pub_id ) && preg_match( '/^\d{6,15}$/', $slot_id );
+
+	if ( ! $has_widget && ! $has_live_ad && ! $show_guides ) {
+		return '';
+	}
+
+	ob_start();
+	?>
+	<aside class="vr-ad-wrap vr-ad-<?php echo esc_attr( $placement ); ?>" aria-label="<?php echo esc_attr( sprintf( __( 'Advertisement: %s', 'vallo-review' ), $cfg['title'] ) ); ?>">
+		<div class="vr-ad-meta">
+			<span class="vr-ad-label"><?php esc_html_e( 'Advertisement', 'vallo-review' ); ?></span>
+			<span class="vr-ad-dim vr-mono"><?php echo esc_html( $cfg['desktop'] ); ?></span>
+		</div>
+		<div class="vr-ad-box" style="min-height:<?php echo absint( $cfg['min_height'] ); ?>px;">
+			<?php if ( $has_widget ) : ?>
+				<?php dynamic_sidebar( $cfg['sidebar_id'] ); ?>
+			<?php elseif ( $has_live_ad ) : ?>
+				<ins
+					class="adsbygoogle"
+					style="display:block;width:100%;min-height:<?php echo absint( $cfg['min_height'] ); ?>px;"
+					data-ad-client="<?php echo esc_attr( $pub_id ); ?>"
+					data-ad-slot="<?php echo esc_attr( $slot_id ); ?>"
+					data-ad-format="<?php echo esc_attr( $cfg['format'] ); ?>"
+					<?php if ( ! empty( $cfg['layout'] ) ) : ?>
+						data-ad-layout="<?php echo esc_attr( $cfg['layout'] ); ?>"
+					<?php endif; ?>
+					data-full-width-responsive="true"
+				></ins>
+				<script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+			<?php else : ?>
+				<div class="vr-ad-placeholder">
+					<strong><?php echo esc_html( 'Google AdSense · ' . $cfg['title'] ); ?></strong>
+					<span class="vr-mono"><?php echo esc_html( sprintf( 'Desktop %1$s · Mobile %2$s · Reserved %3$dpx min-height', $cfg['desktop'], $cfg['mobile'], absint( $cfg['min_height'] ) ) ); ?></span>
+				</div>
+			<?php endif; ?>
+		</div>
+	</aside>
+	<?php
+	return (string) ob_get_clean();
+}
+
+function vallo_review_render_ad_slot( $placement ) {
+	echo vallo_review_get_ad_slot_html( $placement ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+}
+
+/**
+ * Automatically insert an In-Article Fluid AdSense slot after paragraph 2 on single blog posts.
+ */
+function vallo_review_inject_in_article_ad( $content ) {
+	if ( ! is_single() || ! in_the_loop() || ! is_main_query() ) {
+		return $content;
+	}
+	$ad_html = vallo_review_get_ad_slot_html( 'blog-in-article' );
+	if ( '' === $ad_html ) {
+		return $content;
+	}
+	$closing_p  = '</p>';
+	$paragraphs = explode( $closing_p, $content );
+	if ( count( $paragraphs ) <= 2 ) {
+		return $content . $ad_html;
+	}
+	$insert_after = min( 1, count( $paragraphs ) - 2 );
+	$out          = '';
+	foreach ( $paragraphs as $idx => $chunk ) {
+		if ( '' === trim( $chunk ) ) {
+			continue;
+		}
+		$out .= $chunk . $closing_p;
+		if ( $idx === $insert_after ) {
+			$out .= $ad_html;
+		}
+	}
+	return $out;
+}
+add_filter( 'the_content', 'vallo_review_inject_in_article_ad', 25 );
+
 

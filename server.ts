@@ -19,6 +19,7 @@ import {
   buildLlmsFullTxt,
   buildLlmsTxt,
 } from './src/utils/llms';
+import { buildAdsTxtContent } from './src/utils/adsense';
 import type { ArticleComment, GuestPost, GuestPostInput, TechnicalSpec } from './src/types/editorial';
 
 const DATA_DIR = path.resolve(process.cwd(), 'data');
@@ -183,6 +184,7 @@ async function startServer() {
       [
         'User-agent: *',
         'Allow: /',
+        'Allow: /ads.txt',
         'Allow: /llms.txt',
         'Allow: /llms-full.txt',
         'Allow: /feed.json',
@@ -216,6 +218,13 @@ async function startServer() {
         '',
       ].join('\n')
     );
+  });
+
+  app.get('/ads.txt', (_req, res) => {
+    const pubId = process.env.ADSENSE_PUBLISHER_ID || process.env.VITE_ADSENSE_CLIENT;
+    res.type('text/plain; charset=utf-8');
+    res.setHeader('Cache-Control', 'public, max-age=3600');
+    res.send(buildAdsTxtContent(pubId));
   });
 
   app.get('/llms.txt', (req, res) => {
@@ -350,7 +359,7 @@ async function startServer() {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');
       res.setHeader('Expires', '0');
-      res.download(tmpZip, 'the-american-article-wp-theme-v1.4.0.zip', () => {
+      res.download(tmpZip, 'the-american-article-wp-theme-v1.5.0.zip', () => {
         fs.rmSync(tmpZip, { force: true });
       });
     } catch {
