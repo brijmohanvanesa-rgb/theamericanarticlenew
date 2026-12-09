@@ -3,7 +3,7 @@ Contributors: theamericanarticle
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
-Stable tag: 1.2.0
+Stable tag: 1.4.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -13,7 +13,7 @@ Editorial industry magazine & guest-post WordPress theme featuring photo galleri
 
 1. Log in to your WordPress Dashboard.
 2. Navigate to Appearance -> Themes -> Add New -> Upload Theme.
-3. Choose the-american-article-wp-theme-v1.2.0.zip and click Install Now.
+3. Choose the-american-article-wp-theme-v1.4.0.zip and click Install Now.
 4. Click Activate once installation finishes.
 
 == Guest Post Submission Page Setup ==

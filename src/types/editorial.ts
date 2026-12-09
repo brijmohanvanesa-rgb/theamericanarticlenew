@@ -7,7 +7,15 @@ export type IndustryCategory =
   | 'Hospitality'
   | 'Audio Tech'
   | 'Construction'
-  | 'Finance';
+  | 'Finance'
+  | 'Health'
+  | 'Business'
+  | 'Law'
+  | 'Lifestyle'
+  | 'Sports'
+  | 'Education'
+  | 'E-commerce'
+  | 'Blog';
 
 export type UnitSystem = 'metric' | 'imperial';
 

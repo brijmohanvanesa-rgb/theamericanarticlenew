@@ -4,7 +4,7 @@ Theme URI: https://vallomagazine.com/
 Author: The American Article Editorial
 Author URI: https://vallomagazine.com/
 Description: Editorial industry magazine and guest-post WordPress theme featuring high-resolution photo galleries with EXIF telemetry, fullscreen lightbox, dark mode, SI/Imperial performance specification tables, technical SEO, Core Web Vitals speed optimizations, and AI agent endpoints (/llms.txt).
-Version: 1.2.0
+Version: 1.4.0
 Requires at least: 6.0
 Tested up to: 6.7
 Requires PHP: 7.4
@@ -216,20 +216,30 @@ img {
   padding: 12px 0;
 }
 
+.vr-cat-bar {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  align-items: center;
+  gap: 4px;
+}
+
 .vr-cat-strip {
   display: flex;
+  min-width: 0;
   align-items: center;
   gap: 4px;
   overflow-x: auto;
 }
 
 .vr-cat-link {
-  padding: 6px 10px;
+  padding: 6px 8px;
   border-radius: 6px;
   font-size: 0.75rem;
   font-weight: 500;
   color: var(--vr-muted);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .vr-cat-link:hover {
@@ -240,6 +250,68 @@ img {
 .vr-cat-link.is-active {
   background: var(--vr-ink);
   color: var(--vr-bg);
+}
+
+.vr-cat-dropdown {
+  position: relative;
+  flex-shrink: 0;
+}
+
+.vr-cat-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: transparent;
+  border: none;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.vr-caret {
+  font-size: 0.65rem;
+  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.vr-cat-dropdown.is-open .vr-caret {
+  transform: rotate(180deg);
+}
+
+.vr-cat-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 60;
+  min-width: 185px;
+  padding: 6px 0;
+  background: var(--vr-surface-card);
+  border: 1px solid var(--vr-border);
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+}
+
+.vr-cat-dropdown.is-open .vr-cat-menu {
+  display: block;
+}
+
+.vr-cat-menu-item {
+  display: block;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--vr-ink);
+  white-space: nowrap;
+}
+
+.vr-cat-menu-item:hover {
+  background: var(--vr-surface);
+}
+
+.vr-cat-menu-item.is-active {
+  background: var(--vr-surface);
+  color: var(--vr-accent-text);
+  font-weight: 600;
 }
 
 .vr-toolbar-controls {
@@ -254,7 +326,7 @@ img {
 }
 
 .vr-search-input {
-  width: 210px;
+  width: 180px;
   padding: 6px 10px;
   font-size: 0.75rem;
   border-radius: 6px;
@@ -716,6 +788,10 @@ img {
 }
 
 @media (max-width: 768px) {
+  .vr-cat-menu {
+    left: auto;
+    right: 0;
+  }
   .vr-nav {
     display: none;
   }

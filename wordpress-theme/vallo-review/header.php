@@ -71,19 +71,99 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 <section class="vr-toolbar" aria-label="<?php esc_attr_e( 'Industry categories and reading tools', 'vallo-review' ); ?>">
 	<div class="vr-container vr-toolbar-inner">
-		<div class="vr-cat-strip">
-			<a class="vr-cat-link <?php echo is_home() || is_front_page() ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>">
-				<?php esc_html_e( 'All', 'vallo-review' ); ?>
-			</a>
-			<?php
-			$categories = get_categories( array( 'orderby' => 'count', 'order' => 'DESC', 'number' => 8 ) );
-			foreach ( $categories as $cat ) :
-				$is_cat = is_category( $cat->term_id );
-				?>
-				<a class="vr-cat-link <?php echo $is_cat ? 'is-active' : ''; ?>" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
-					<?php echo esc_html( $cat->name ); ?>
+		<div class="vr-cat-bar">
+			<div class="vr-cat-strip">
+				<a class="vr-cat-link <?php echo is_home() || is_front_page() ? 'is-active' : ''; ?>" href="<?php echo esc_url( home_url( '/' ) ); ?>">
+					<?php esc_html_e( 'All', 'vallo-review' ); ?>
 				</a>
-			<?php endforeach; ?>
+				<?php
+				$primary_names = array(
+					'Automotive',
+					'Energy',
+					'Manufacturing',
+					'Logistics',
+					'Hospitality',
+					'Audio Tech',
+					'Construction',
+					'Finance',
+				);
+				$categories    = get_categories(
+					array(
+						'orderby'    => 'name',
+						'order'      => 'ASC',
+						'number'     => 40,
+						'hide_empty' => false,
+					)
+				);
+				$primary_cats  = array();
+				$other_cats    = array();
+				$active_other  = null;
+
+				foreach ( $categories as $cat ) {
+					if ( 'uncategorized' === $cat->slug ) {
+						continue;
+					}
+					if ( in_array( $cat->name, $primary_names, true ) ) {
+						$primary_cats[ $cat->name ] = $cat;
+					} else {
+						$other_cats[] = $cat;
+						if ( is_category( $cat->term_id ) ) {
+							$active_other = $cat;
+						}
+					}
+				}
+
+				foreach ( $primary_names as $p_name ) :
+					if ( ! isset( $primary_cats[ $p_name ] ) ) {
+						continue;
+					}
+					$cat    = $primary_cats[ $p_name ];
+					$is_cat = is_category( $cat->term_id );
+					?>
+					<a class="vr-cat-link <?php echo $is_cat ? 'is-active' : ''; ?>" href="<?php echo esc_url( get_category_link( $cat->term_id ) ); ?>">
+						<?php echo esc_html( $cat->name ); ?>
+					</a>
+				<?php endforeach; ?>
+			</div>
+
+			<?php if ( ! empty( $other_cats ) ) : ?>
+				<div class="vr-cat-dropdown" id="vr-others-dropdown">
+					<button
+						type="button"
+						class="vr-cat-link vr-cat-dropdown-btn <?php echo $active_other ? 'is-active' : ''; ?>"
+						id="vr-others-toggle"
+						aria-haspopup="true"
+						aria-expanded="false"
+						aria-controls="vr-others-menu"
+					>
+						<span>
+							<?php
+							if ( $active_other ) {
+								/* translators: %s: active category name */
+								echo esc_html( sprintf( __( 'Others: %s', 'vallo-review' ), $active_other->name ) );
+							} else {
+								esc_html_e( 'Others', 'vallo-review' );
+							}
+							?>
+						</span>
+						<span class="vr-caret" aria-hidden="true">&#9662;</span>
+					</button>
+					<div class="vr-cat-menu" id="vr-others-menu" role="menu" aria-label="<?php esc_attr_e( 'More categories', 'vallo-review' ); ?>">
+						<?php
+						foreach ( $other_cats as $o_cat ) :
+							$is_o_active = is_category( $o_cat->term_id );
+							?>
+							<a
+								role="menuitem"
+								class="vr-cat-menu-item <?php echo $is_o_active ? 'is-active' : ''; ?>"
+								href="<?php echo esc_url( get_category_link( $o_cat->term_id ) ); ?>"
+							>
+								<?php echo esc_html( $o_cat->name ); ?>
+							</a>
+						<?php endforeach; ?>
+					</div>
+				</div>
+			<?php endif; ?>
 		</div>
 
 		<div class="vr-toolbar-controls">

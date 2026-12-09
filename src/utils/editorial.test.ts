@@ -7,11 +7,15 @@ import {
   exportSpecsAsCsv,
   filterAndSortPosts,
   formatSpecDisplay,
+  INDUSTRY_CATEGORIES,
+  OTHER_INDUSTRY_CATEGORIES,
   paginatePosts,
+  PRIMARY_INDUSTRY_CATEGORIES,
   slugifyTitle,
   validateCommentInput,
   validateGuestPostInput,
 } from './editorial';
+import { SEED_POSTS } from '../data/seedPosts';
 import type { GuestPost, GuestPostInput, TechnicalSpec } from '../types/editorial';
 
 const sampleSpec: TechnicalSpec = {
@@ -309,6 +313,36 @@ test('llms.ts builds valid llms.txt, Markdown article, llms-full.txt, JSON Feed,
   };
   assert.equal(manifest.discovery.llms_txt, `${base}/llms.txt`);
   assert.equal(manifest.metrics_summary.published_articles, 2);
+});
+
+test('INDUSTRY_CATEGORIES and SEED_POSTS include all 8 newly added editorial categories', () => {
+  const newCategories = [
+    'Health',
+    'Business',
+    'Law',
+    'Lifestyle',
+    'Sports',
+    'Education',
+    'E-commerce',
+    'Blog',
+  ] as const;
+
+  assert.equal(PRIMARY_INDUSTRY_CATEGORIES.length, 9);
+  assert.equal(OTHER_INDUSTRY_CATEGORIES.length, 8);
+  assert.equal(INDUSTRY_CATEGORIES.length, 17);
+  for (const cat of newCategories) {
+    assert.ok(
+      (OTHER_INDUSTRY_CATEGORIES as readonly string[]).includes(cat),
+      `Expected ${cat} inside OTHER_INDUSTRY_CATEGORIES`
+    );
+    assert.ok(INDUSTRY_CATEGORIES.includes(cat), `Missing category: ${cat}`);
+    const filtered = filterAndSortPosts(SEED_POSTS, {
+      category: cat,
+      query: '',
+      sort: 'latest',
+    });
+    assert.ok(filtered.length >= 1, `Expected at least 1 seed article for category ${cat}`);
+  }
 });
 
 

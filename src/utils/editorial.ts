@@ -6,7 +6,7 @@ import type {
   UnitSystem,
 } from '../types/editorial';
 
-export const INDUSTRY_CATEGORIES = [
+export const PRIMARY_INDUSTRY_CATEGORIES = [
   'All',
   'Automotive',
   'Energy',
@@ -16,6 +16,22 @@ export const INDUSTRY_CATEGORIES = [
   'Audio Tech',
   'Construction',
   'Finance',
+] as const;
+
+export const OTHER_INDUSTRY_CATEGORIES = [
+  'Health',
+  'Business',
+  'Lifestyle',
+  'Sports',
+  'Education',
+  'E-commerce',
+  'Law',
+  'Blog',
+] as const;
+
+export const INDUSTRY_CATEGORIES = [
+  ...PRIMARY_INDUSTRY_CATEGORIES,
+  ...OTHER_INDUSTRY_CATEGORIES,
 ] as const;
 
 export function estimateReadingTime(text: string): number {

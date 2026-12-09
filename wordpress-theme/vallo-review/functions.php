@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'VALLO_REVIEW_VERSION', '1.2.0' );
+define( 'VALLO_REVIEW_VERSION', '1.4.0' );
 
 /**
  * Theme setup.
@@ -44,6 +44,46 @@ function vallo_review_setup() {
 	add_image_size( 'vallo-thumb', 240, 240, true );
 }
 add_action( 'after_setup_theme', 'vallo_review_setup' );
+
+/**
+ * Ensure all core editorial industry & topic categories exist in WordPress.
+ */
+function vallo_review_register_default_categories() {
+	$default_categories = array(
+		'Automotive',
+		'Energy',
+		'Manufacturing',
+		'Logistics',
+		'Hospitality',
+		'Audio Tech',
+		'Construction',
+		'Finance',
+		'Health',
+		'Business',
+		'Law',
+		'Lifestyle',
+		'Sports',
+		'Education',
+		'E-commerce',
+		'Blog',
+	);
+
+	foreach ( $default_categories as $cat_name ) {
+		if ( ! term_exists( $cat_name, 'category' ) ) {
+			wp_insert_term( $cat_name, 'category' );
+		}
+	}
+
+	update_option( 'vallo_review_cats_version', VALLO_REVIEW_VERSION );
+}
+add_action( 'after_switch_theme', 'vallo_review_register_default_categories' );
+
+function vallo_review_maybe_seed_categories() {
+	if ( get_option( 'vallo_review_cats_version' ) !== VALLO_REVIEW_VERSION ) {
+		vallo_review_register_default_categories();
+	}
+}
+add_action( 'init', 'vallo_review_maybe_seed_categories', 20 );
 
 /**
  * Enqueue fonts, stylesheet, and interactive theme script.

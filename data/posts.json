@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "post-ev-axial-flux",
+    "slug": "axial-flux-dual-inverter-architecture",
+    "title": "How 800V Axial-Flux Powertrains Redefine Continuous Track Thermal Limits",
+    "subtitle": "Full-load telemetry, oil-immersed stator cooling, and silicon-carbide switching efficiency under sustained circuit loads.",
+    "category": "Automotive",
+    "authorName": "Elena Vance",
+    "authorRole": "Principal Powertrain Architect",
+    "authorOrg": "Vance Motorsport Systems",
+    "publishedAt": "December 2, 2026",
+    "publishedIso": "2026-12-02",
+    "readMinutes": 7,
+    "featuredTier": "lead",
+    "heroImage": "/src/assets/images/hero_ev_powertrain_1796278656539.jpg",
+    "heroAlt": "Exposed dual-motor electric hypercar carbon-fiber chassis inside an architectural concrete engineering bay",
+    "summary": "Direct dielectric oil cooling across yokeless axial-flux stators unlocks 14.8 kW/kg continuous power density without thermal derating across 20-minute endurance stints.",
+    "paragraphs": [
+      "Radial-flux traction motors dominated the first decade of production electric drivetrains because lamination stamping was inexpensive and packaging envelopes favored long cylindrical housings. In high-output motorsport and heavy commercial actuators, however, end-turn copper losses create severe thermal bottlenecks once continuous load exceeds sixty seconds.",
+      "By transitioning to a dual-rotor, yokeless axial-flux topology paired with an 800V silicon-carbide (SiC) trench MOSFET inverter, engineers eliminate the heavy magnetic return yoke and cut axial stack length by 54%. Dielectric fluid circulates directly through micro-channels molded into the epoxy-potted stator segments, extracting heat milliseconds after it forms at the copper-insulation interface.",
+      "During twenty-minute continuous circuit simulations at 35°C ambient track temperature, peak stator winding temperatures plateaued at 138°C—well beneath the 180°C Class-H insulation ceiling. Combined with torque-vectoring dual rear planetary reducers, lateral yaw response improved by 22 milliseconds over mechanical limited-slip differentials.",
+      "For fleet and boutique vehicle integrators, the practical takeaway is packaging predictability: lower unsprung mass, modular twin-inverter mounting rails, and zero coolant-to-copper corrosion risk over 4,000 high-load duty cycles."
+    ],
+    "pullQuote": "Direct stator oil immersion transforms axial-flux machines from short-burst sprint motors into true endurance powerplants.",
+    "gallery": [
+      {
+        "id": "gal-ev-1",
+        "kind": "photo",
+        "src": "/src/assets/images/hero_ev_powertrain_1796278656539.jpg",
+        "title": "Exposed Carbon Tub & Dual Rear Drive Unit",
+        "caption": "Fig. 1.1 — Rear subframe assembly showing twin 800V HV busbars and oil-cooled axial-flux stator housings.",
+        "figureNumber": "Fig. 1.1",
+        "exif": {
+          "camera": "Leica SL3",
+          "lens": "APO-Summicron 35mm f/2",
+          "focalLength": "35 mm",
+          "aperture": "f/4.0",
+          "shutter": "1/250 s",
+          "iso": "200"
+        }
+      },
+      {
+        "id": "gal-ev-2",
+        "kind": "schematic",
+        "schematicId": "axial-flux-cross-section",
+        "title": "Yokeless Stator & Dielectric Flow Path Schematic",
+        "caption": "Fig. 1.2 — Cross-sectional flux geometry illustrating twin Halbach rotor discs and bilateral stator cooling channels.",
+        "figureNumber": "Fig. 1.2",
+        "exif": {
+          "camera": "CAD Vector Plate",
+          "lens": "Orthographic Section",
+          "focalLength": "1:4 Scale",
+          "aperture": "0.02 mm tol.",
+          "shutter": "FEA Mesh",
+          "iso": "Rev 4.2"
+        }
+      },
+      {
+        "id": "gal-ev-3",
+        "kind": "photo",
+        "src": "/src/assets/images/cnc_aerospace_turbine_1796278655968.jpg",
+        "title": "Planetary Carrier & Billet Housing Tolerance Check",
+        "caption": "Fig. 1.3 — Five-axis milled titanium output carrier verified on granite inspection table prior to dyno integration.",
+        "figureNumber": "Fig. 1.3",
+        "exif": {
+          "camera": "Leica Q3",
+          "lens": "Summilux 28mm f/1.7",
+          "focalLength": "28 mm",
+          "aperture": "f/2.8",
+          "shutter": "1/160 s",
+          "iso": "400"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "ev-spec-1",
+        "group": "Propulsion",
+        "label": "Combined Peak Output",
+        "metricValue": "680",
+        "metricUnit": "kW",
+        "imperialValue": "912",
+        "imperialUnit": "hp",
+        "numericMetric": 680,
+        "numericBaseline": 520,
+        "baselineLabel": "520 kW radial baseline",
+        "higherIsBetter": true,
+        "note": "Measured at 800V DC link, 10s boost"
+      },
+      {
+        "id": "ev-spec-2",
+        "group": "Propulsion",
+        "label": "Continuous Shaft Power",
+        "metricValue": "410",
+        "metricUnit": "kW",
+        "imperialValue": "550",
+        "imperialUnit": "hp",
+        "numericMetric": 410,
+        "numericBaseline": 280,
+        "baselineLabel": "280 kW water-jacketed",
+        "higherIsBetter": true,
+        "note": "20-min steady state @ 35°C ambient"
+      },
+      {
+        "id": "ev-spec-3",
+        "group": "Torque & Mass",
+        "label": "Peak Axle Torque",
+        "metricValue": "1,180",
+        "metricUnit": "Nm",
+        "imperialValue": "870",
+        "imperialUnit": "lb-ft",
+        "numericMetric": 1180,
+        "numericBaseline": 900,
+        "baselineLabel": "900 Nm twin-motor",
+        "higherIsBetter": true,
+        "note": "Includes 3.2:1 helical reduction"
+      },
+      {
+        "id": "ev-spec-4",
+        "group": "Torque & Mass",
+        "label": "Motor Assembly Mass",
+        "metricValue": "27.6",
+        "metricUnit": "kg",
+        "imperialValue": "60.8",
+        "imperialUnit": "lbs",
+        "numericMetric": 27.6,
+        "numericBaseline": 44,
+        "baselineLabel": "44.0 kg radial unit",
+        "higherIsBetter": false,
+        "note": "Dry mass excluding inverter"
+      },
+      {
+        "id": "ev-spec-5",
+        "group": "Thermal & HV",
+        "label": "Inverter Switching Efficiency",
+        "metricValue": "99.1",
+        "metricUnit": "%",
+        "imperialValue": "99.1",
+        "imperialUnit": "%",
+        "numericMetric": 99.1,
+        "numericBaseline": 97.4,
+        "baselineLabel": "97.4% IGBT baseline",
+        "higherIsBetter": true,
+        "note": "24 kHz SiC PWM modulation"
+      },
+      {
+        "id": "ev-spec-6",
+        "group": "Thermal & HV",
+        "label": "Peak Stator Hotspot",
+        "metricValue": "138",
+        "metricUnit": "°C",
+        "imperialValue": "280.4",
+        "imperialUnit": "°F",
+        "numericMetric": 138,
+        "numericBaseline": 165,
+        "baselineLabel": "165°C thermal limit",
+        "higherIsBetter": false,
+        "note": "Dielectric Ester flow at 14 L/min"
+      }
+    ],
+    "comments": [
+      {
+        "id": "c-ev-1",
+        "author": "Kenji Takahashi",
+        "role": "HV Inverter Lead, Kyoto EV Lab",
+        "body": "Seeing 99.1% inverter efficiency at 24 kHz carrier frequency confirms how much switching loss drops once stray inductance in the laminated busbar stays below 12 nH.",
+        "createdAt": "December 2, 2026"
+      }
+    ]
+  },
+  {
+    "id": "post-solar-bifacial",
+    "slug": "bifacial-solar-canopy-commercial-timber",
+    "title": "How Bifacial Solar Canopies Affect Structural Timber Roof Loads and Net Yield",
+    "subtitle": "Twelve-month telemetry from a mass-timber headquarters retrofit integrating N-type TOPCon glass-glass modules.",
+    "category": "Energy",
+    "authorName": "Marcus Lindqvist",
+    "authorRole": "Commercial Microgrid Director",
+    "authorOrg": "Nordic Watt Engineering",
+    "publishedAt": "December 1, 2026",
+    "publishedIso": "2026-12-01",
+    "readMinutes": 6,
+    "featuredTier": "secondary",
+    "heroImage": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+    "heroAlt": "Modern commercial timber and steel building with overhead bifacial solar canopy at golden hour",
+    "summary": "Pairing high-albedo white membrane decking with elevated glulam solar canopies boosts annual kilowatt-hour harvest by 18.4% while shading south-facing curtain walls.",
+    "paragraphs": [
+      "Retrofitting existing commercial buildings with rooftop solar often forces structural engineers to reinforce aging roof trusses—or downsize array capacity entirely. When facility owners evaluate solar alongside envelope renovations, however, elevated cantilevered canopies mounted to primary steel columns decouple dead load from the roof deck.",
+      "In our twelve-month instrumentation study across a 4,200-square-meter cross-laminated timber office campus, replacing conventional monofacial panels with 585W N-type TOPCon bifacial modules elevated 2.4 meters above a light-gray TPO membrane produced a measurable dual benefit. Rear-side irradiance alone contributed 18.4% additional AC yield during winter low-angle sun.",
+      "Equally compelling for commercial operators is passive HVAC load reduction. By shading the west and south glazing bays during peak July afternoon solar gain, peak chiller draw fell by 64 kW—trimming summer utility demand charges far beyond raw kWh export credits."
+    ],
+    "pullQuote": "Bifacial canopies earn twice: once on rear-albedo generation and again in avoided peak cooling tonnage.",
+    "gallery": [
+      {
+        "id": "gal-sol-1",
+        "kind": "photo",
+        "src": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+        "title": "Cantilevered Glulam & Bifacial Photovoltaic Canopy",
+        "caption": "Fig. 2.1 — South-west facade showing glass-glass PV canopy anchored into primary steel-timber columns.",
+        "figureNumber": "Fig. 2.1",
+        "exif": {
+          "camera": "Hasselblad X2D 100C",
+          "lens": "XCD 28mm f/4",
+          "focalLength": "28 mm",
+          "aperture": "f/8.0",
+          "shutter": "1/400 s",
+          "iso": "100"
+        }
+      },
+      {
+        "id": "gal-sol-2",
+        "kind": "schematic",
+        "schematicId": "bifacial-irradiance-curve",
+        "title": "Seasonal Rear-Albedo Gain & Chiller Offset Curve",
+        "caption": "Fig. 2.2 — Hourly AC yield comparison between flush monofacial and 2.4m elevated bifacial arrays.",
+        "figureNumber": "Fig. 2.2",
+        "exif": {
+          "camera": "Telemetry Plot",
+          "lens": "12-Month SCADA",
+          "focalLength": "15-min Interval",
+          "aperture": "Pyranometer",
+          "shutter": "ISO 9060 Class A",
+          "iso": "480 kWp"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "sol-spec-1",
+        "group": "Generation",
+        "label": "Installed DC Capacity",
+        "metricValue": "480",
+        "metricUnit": "kWp",
+        "imperialValue": "480",
+        "imperialUnit": "kWp",
+        "numericMetric": 480,
+        "numericBaseline": 405,
+        "baselineLabel": "405 kWp monofacial fit",
+        "higherIsBetter": true,
+        "note": "820 × 585W N-type TOPCon modules"
+      },
+      {
+        "id": "sol-spec-2",
+        "group": "Generation",
+        "label": "Specific Annual Yield",
+        "metricValue": "1,492",
+        "metricUnit": "kWh/kWp",
+        "imperialValue": "1,492",
+        "imperialUnit": "kWh/kWp",
+        "numericMetric": 1492,
+        "numericBaseline": 1260,
+        "baselineLabel": "1,260 kWh/kWp flush",
+        "higherIsBetter": true,
+        "note": "+18.4% rear-albedo contribution"
+      },
+      {
+        "id": "sol-spec-3",
+        "group": "Structural",
+        "label": "Canopy Dead Load",
+        "metricValue": "31.5",
+        "metricUnit": "kg/m²",
+        "imperialValue": "6.45",
+        "imperialUnit": "psf",
+        "numericMetric": 31.5,
+        "numericBaseline": 38,
+        "baselineLabel": "38.0 kg/m² ballasted",
+        "higherIsBetter": false,
+        "note": "Transferred to primary steel piers"
+      },
+      {
+        "id": "sol-spec-4",
+        "group": "Thermal Envelope",
+        "label": "Peak HVAC Demand Cut",
+        "metricValue": "64",
+        "metricUnit": "kW",
+        "imperialValue": "18.2",
+        "imperialUnit": "tons",
+        "numericMetric": 64,
+        "numericBaseline": 22,
+        "baselineLabel": "22 kW low-E tint alone",
+        "higherIsBetter": true,
+        "note": "Measured 14:00–17:00 July"
+      }
+    ],
+    "comments": [
+      {
+        "id": "c-sol-1",
+        "author": "Hannah Osei",
+        "role": "Facade Structural Engineer",
+        "body": "Mounting directly to primary piers avoids the membrane puncture warranties we constantly fight on ballasted retrofits.",
+        "createdAt": "December 1, 2026"
+      }
+    ]
+  },
+  {
+    "id": "post-cnc-impeller",
+    "slug": "5-axis-titanium-impeller-surface-integrity",
+    "title": "5-Axis Flank Milling Titanium Impellers: Surface Integrity & Fatigue Benchmarks",
+    "subtitle": "Comparing ceramic vs. solid-carbide finishing passes on Ti-6Al-4V aerospace compressor wheels.",
+    "category": "Manufacturing",
+    "authorName": "Dr. Aris Thorne",
+    "authorRole": "Lead Turbomachinery Machinist",
+    "authorOrg": "Helvetia Precision Aero",
+    "publishedAt": "November 30, 2026",
+    "publishedIso": "2026-11-30",
+    "readMinutes": 8,
+    "featuredTier": "secondary",
+    "heroImage": "/src/assets/images/cnc_aerospace_turbine_1796278655968.jpg",
+    "heroAlt": "5-axis CNC machined titanium turbine impeller mounted on precision calibration jig",
+    "summary": "Swarf flank milling with trochoidal roughing and 70-bar through-spindle coolant trims cycle time by 31% while holding blade profile tolerances within ±8 microns.",
+    "paragraphs": [
+      "Thin-walled compressor impellers machined from Ti-6Al-4V billet present a classic manufacturing paradox: titanium retains high strength at temperature, yet its low thermal conductivity concentrates cutting heat directly at the tool flank. Any micro-chatter along the 0.7mm splitter leading edge initiates high-cycle fatigue cracks long before rated overhaul hours.",
+      "By replacing conventional point-milling stepovers with simultaneous 5-axis flank milling where blade geometry permits—and pairing it with variable-helix carbide barrel cutters—our test cell reduced cusp height from 4.2 µm down to 0.9 µm Ra without hand-polishing.",
+      "High-pressure 70-bar neat oil coolant delivered through twin spindle nozzles stabilized chip evacuation inside deep blade channels, extending finishing cutter life from two wheels per tool to five."
+    ],
+    "pullQuote": "Eliminating manual bench polishing removes the single largest source of blade-to-blade aerodynamic variance.",
+    "gallery": [
+      {
+        "id": "gal-cnc-1",
+        "kind": "photo",
+        "src": "/src/assets/images/cnc_aerospace_turbine_1796278655968.jpg",
+        "title": "Ti-6Al-4V Impeller on Micrometer Runout Jig",
+        "caption": "Fig. 3.1 — Finished 11-blade closed-channel radial compressor inspected for axial runout (< 0.004 mm).",
+        "figureNumber": "Fig. 3.1",
+        "exif": {
+          "camera": "Leica M11",
+          "lens": "APO-Summicron 50mm f/2",
+          "focalLength": "50 mm",
+          "aperture": "f/5.6",
+          "shutter": "1/125 s",
+          "iso": "320"
+        }
+      },
+      {
+        "id": "gal-cnc-2",
+        "kind": "schematic",
+        "schematicId": "impeller-aero-mesh",
+        "title": "Blade Profile CMM Deviation & Stress Envelope",
+        "caption": "Fig. 3.2 — Coordinate measuring machine point cloud showing ±8 µm contour envelope across hub fillet.",
+        "figureNumber": "Fig. 3.2",
+        "exif": {
+          "camera": "CMM Scan Plate",
+          "lens": "Zeiss Vast XT",
+          "focalLength": "0.5 µm MPE",
+          "aperture": "4,800 pts",
+          "shutter": "60k RPM rated",
+          "iso": "AMS 4928"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "cnc-spec-1",
+        "group": "Geometry & Tolerance",
+        "label": "Blade Profile Tolerance",
+        "metricValue": "0.008",
+        "metricUnit": "mm",
+        "imperialValue": "0.0003",
+        "imperialUnit": "in",
+        "numericMetric": 8,
+        "numericBaseline": 18,
+        "baselineLabel": "±18 µm point-milled",
+        "higherIsBetter": false,
+        "note": "Verified across 4,800 CMM points"
+      },
+      {
+        "id": "cnc-spec-2",
+        "group": "Surface & Fatigue",
+        "label": "Surface Roughness (Ra)",
+        "metricValue": "0.45",
+        "metricUnit": "µm",
+        "imperialValue": "17.7",
+        "imperialUnit": "µin",
+        "numericMetric": 0.45,
+        "numericBaseline": 1.6,
+        "baselineLabel": "1.6 µm standard ball-nose",
+        "higherIsBetter": false,
+        "note": "As-machined barrel-cutter finish"
+      },
+      {
+        "id": "cnc-spec-3",
+        "group": "Process Speed",
+        "label": "Total Machining Cycle",
+        "metricValue": "4.6",
+        "metricUnit": "hrs",
+        "imperialValue": "4.6",
+        "imperialUnit": "hrs",
+        "numericMetric": 4.6,
+        "numericBaseline": 6.7,
+        "baselineLabel": "6.7 hrs legacy toolpath",
+        "higherIsBetter": false,
+        "note": "Billet to finished part"
+      },
+      {
+        "id": "cnc-spec-4",
+        "group": "Dynamic Rating",
+        "label": "Burst Proof Speed",
+        "metricValue": "74,500",
+        "metricUnit": "RPM",
+        "imperialValue": "74,500",
+        "imperialUnit": "RPM",
+        "numericMetric": 74500,
+        "numericBaseline": 62000,
+        "baselineLabel": "62,000 RPM cast alloy",
+        "higherIsBetter": true,
+        "note": "Tip speed 642 m/s at OD"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-modular-logistics",
+    "slug": "automated-intermodal-gantry-throughput",
+    "title": "Why Modular Container Terminals Outperform Fixed Warehouses During Supply Shifts",
+    "subtitle": "Crane cycle telemetry, AGV dispatch latency, and capital amortization across dynamic regional freight hubs.",
+    "category": "Logistics",
+    "authorName": "David Kowalski",
+    "authorRole": "Intermodal Operations VP",
+    "authorOrg": "NorthSea Freight Systems",
+    "publishedAt": "November 29, 2026",
+    "publishedIso": "2026-11-29",
+    "readMinutes": 5,
+    "featuredTier": "secondary",
+    "heroImage": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+    "heroAlt": "Automated intermodal container and robotic gantry logistics hub at early dawn",
+    "summary": "Electric rail-mounted gantries paired with 5G-dispatched straddle AGVs cut container dwell time by 37% while keeping expansion modular.",
+    "paragraphs": [
+      "Traditional concrete distribution centers lock supply-chain operators into twenty-year real estate commitments based on demand forecasts that rarely survive five. Modular intermodal yards built around ISO 40-foot high-cube containers and rail-mounted electric gantries invert that equation.",
+      "By deploying dual-cantilever electric rail-mounted gantries (e-RMGs) with automated optical twistlock alignment, yard managers achieve 34.5 container moves per hour per crane—outperforming diesel reach-stackers by nearly double while cutting energy cost per TEU by 61%.",
+      "More importantly for mid-market importers, modular storage stacks scale incrementally from 400 to 2,800 TEUs without interrupting active rail spurs."
+    ],
+    "pullQuote": "Flexibility in logistics is measured by how fast a yard reconfigures without pouring new foundations.",
+    "gallery": [
+      {
+        "id": "gal-log-1",
+        "kind": "photo",
+        "src": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+        "title": "Dual Electric Rail-Mounted Gantry Corridor",
+        "caption": "Fig. 4.1 — Early-morning shift handover showing automated straddle carriers feeding double-stack rail wells.",
+        "figureNumber": "Fig. 4.1",
+        "exif": {
+          "camera": "Sony Alpha 1",
+          "lens": "FE 24mm f/1.4 GM",
+          "focalLength": "24 mm",
+          "aperture": "f/5.6",
+          "shutter": "1/320 s",
+          "iso": "640"
+        }
+      },
+      {
+        "id": "gal-log-2",
+        "kind": "schematic",
+        "schematicId": "gantry-throughput-diagram",
+        "title": "Crane Cycle & Yard Dwell Latency Breakdown",
+        "caption": "Fig. 4.2 — Timing budget per 40ft container lift from optical spreader lock to chassis placement.",
+        "figureNumber": "Fig. 4.2",
+        "exif": {
+          "camera": "Ops Schematic",
+          "lens": "TOS Telemetry",
+          "focalLength": "90-Day Avg",
+          "aperture": "14,200 TEU",
+          "shutter": "5G Private",
+          "iso": "ISO 668"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "log-spec-1",
+        "group": "Throughput",
+        "label": "Crane Cycle Rate",
+        "metricValue": "34.5",
+        "metricUnit": "moves/hr",
+        "imperialValue": "34.5",
+        "imperialUnit": "moves/hr",
+        "numericMetric": 34.5,
+        "numericBaseline": 21,
+        "baselineLabel": "21 moves/hr diesel stacker",
+        "higherIsBetter": true,
+        "note": "Optical anti-sway active damping"
+      },
+      {
+        "id": "log-spec-2",
+        "group": "Energy",
+        "label": "Energy per TEU Move",
+        "metricValue": "3.2",
+        "metricUnit": "kWh",
+        "imperialValue": "3.2",
+        "imperialUnit": "kWh",
+        "numericMetric": 3.2,
+        "numericBaseline": 8.4,
+        "baselineLabel": "8.4 kWh diesel-hydraulic",
+        "higherIsBetter": false,
+        "note": "Includes regenerative hoist braking"
+      },
+      {
+        "id": "log-spec-3",
+        "group": "Capacity",
+        "label": "Spreader Safe Working Load",
+        "metricValue": "45,000",
+        "metricUnit": "kg",
+        "imperialValue": "99,208",
+        "imperialUnit": "lbs",
+        "numericMetric": 45000,
+        "numericBaseline": 40000,
+        "baselineLabel": "40 t legacy spreader",
+        "higherIsBetter": true,
+        "note": "Twin-lift 20ft capable"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-matcha-bakery-ops",
+    "slug": "matcha-extraction-bakery-margin-engineering",
+    "title": "How Precision Stone-Milled Matcha Lines Unlock Higher Gross Margins for Commercial Bakeries",
+    "subtitle": "Particle size distribution, pigment retention under deck-oven heat, and SKU contribution analysis.",
+    "category": "Hospitality",
+    "authorName": "Sora Takahashi",
+    "authorRole": "Commercial Culinary R&D Lead",
+    "authorOrg": "Kyoto Grain & Bakehouse",
+    "publishedAt": "November 28, 2026",
+    "publishedIso": "2026-11-28",
+    "readMinutes": 5,
+    "featuredTier": "secondary",
+    "heroImage": "/src/assets/images/artisan_roastery_lab_1796278656955.jpg",
+    "heroAlt": "Minimalist commercial bakery and matcha extraction counter with vibrant green laminated pastries in a glass vitrine",
+    "summary": "Controlling granite mill temperature below 32°C preserves chlorophyll vibrancy and allows bakeries to command 38% higher ticket margins on laminated viennoiserie and beverage pairings.",
+    "paragraphs": [
+      "Specialty bakeries routinely underperform on beverage attachment and afternoon foot traffic because pastry cases peak before 10:30 AM. Introducing ceremonial and culinary-grade matcha lines bridges the morning-to-afternoon revenue trough—provided production equipment prevents thermal oxidation.",
+      "In commercial trials across six urban retail bakeries, stone-milling shade-grown tencha at 28 RPM kept particle median diameter (D50) at 6.4 microns without browning chlorophyll-a. In laminated croissant doughs baked at 195°C, pairing 4.5% stone-milled powder with reduced-sugar custard fillings preserved vibrant emerald color and boosted average order value by $4.60.",
+      "Wholesale distribution of sealed nitrogen-flushed pastry premixes and cold-whisk concentrates added a second recurring B2B channel with minimal additional labor."
+    ],
+    "pullQuote": "Particle uniformity below 7 microns eliminates grittiness in cold emulsions and cuts raw powder waste by 19%.",
+    "gallery": [
+      {
+        "id": "gal-hos-1",
+        "kind": "photo",
+        "src": "/src/assets/images/artisan_roastery_lab_1796278656955.jpg",
+        "title": "Temperature-Controlled Extraction & Vitrine Line",
+        "caption": "Fig. 5.1 — Commercial counter integrating stone granite mill, PID-stabilized 78°C kettle, and humidity-controlled display case.",
+        "figureNumber": "Fig. 5.1",
+        "exif": {
+          "camera": "Fujifilm GFX 100 II",
+          "lens": "GF 45mm f/2.8",
+          "focalLength": "45 mm",
+          "aperture": "f/4.0",
+          "shutter": "1/125 s",
+          "iso": "500"
+        }
+      },
+      {
+        "id": "gal-hos-2",
+        "kind": "schematic",
+        "schematicId": "extraction-thermal-profile",
+        "title": "Chlorophyll Retention vs. Mill & Bake Temperature",
+        "caption": "Fig. 5.2 — Spectrophotometer L*a*b* greenness retention curve across stone-mill RPM and deck oven bake profiles.",
+        "figureNumber": "Fig. 5.2",
+        "exif": {
+          "camera": "Lab Curve",
+          "lens": "Laser Diffraction",
+          "focalLength": "0.1–100 µm",
+          "aperture": "CIELAB a*",
+          "shutter": "195°C Bake",
+          "iso": "Batch 14"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "hos-spec-1",
+        "group": "Milling Physics",
+        "label": "Median Particle Size (D50)",
+        "metricValue": "6.4",
+        "metricUnit": "µm",
+        "imperialValue": "6.4",
+        "imperialUnit": "µm",
+        "numericMetric": 6.4,
+        "numericBaseline": 14.2,
+        "baselineLabel": "14.2 µm blade-milled",
+        "higherIsBetter": false,
+        "note": "Granite burrs at 28 RPM"
+      },
+      {
+        "id": "hos-spec-2",
+        "group": "Thermal Control",
+        "label": "Peak Mill Chamber Temp",
+        "metricValue": "31.2",
+        "metricUnit": "°C",
+        "imperialValue": "88.2",
+        "imperialUnit": "°F",
+        "numericMetric": 31.2,
+        "numericBaseline": 46,
+        "baselineLabel": "46°C high-speed rotor",
+        "higherIsBetter": false,
+        "note": "Prevents chlorophyll degradation"
+      },
+      {
+        "id": "hos-spec-3",
+        "group": "Commercial Yield",
+        "label": "Gross Margin per SKU",
+        "metricValue": "71.4",
+        "metricUnit": "%",
+        "imperialValue": "71.4",
+        "imperialUnit": "%",
+        "numericMetric": 71.4,
+        "numericBaseline": 54,
+        "baselineLabel": "54.0% standard pastry",
+        "higherIsBetter": true,
+        "note": "Blended beverage + viennoiserie"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-acoustic-monitor",
+    "slug": "anodized-aluminum-reference-monitor-dispersion",
+    "title": "CNC-Milled Enclosures & Air-Motion Tweeters: Mastering Room Dispersion Benchmarks",
+    "subtitle": "Eliminating cabinet resonance below 400 Hz with thick-wall 6061-T6 aluminum housings.",
+    "category": "Audio Tech",
+    "authorName": "Lukas Meyer",
+    "authorRole": "Electro-Acoustic Designer",
+    "authorOrg": "Aeterna Acoustics Berlin",
+    "publishedAt": "November 26, 2026",
+    "publishedIso": "2026-11-26",
+    "readMinutes": 6,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/acoustic_studio_monitor_1796278657068.jpg",
+    "heroAlt": "Anodized aluminum reference studio monitor beside an analog mastering console in an oak acoustic room",
+    "summary": "Machining monitor cabinets from billet aluminum drops parasitic panel radiation by 19 dB compared to braced MDF, sharpening transient phase coherence.",
+    "paragraphs": [
+      "Mastering engineers spend thousands treating room boundaries with quadratic residue diffusers, yet conventional medium-density fiberboard (MDF) speaker cabinets still color midrange transients through micro-flexing at 250–600 Hz.",
+      "By CNC-milling a monocoque 14 mm 6061-T6 aluminum enclosure with internal constrained-layer elastomer damping, structural resonance modes shift far above the woofer passband. Paired with a folded-ribbon Air-Motion Transformer (AMT) tweeter crossed over at 1.9 kHz via 4th-order Linkwitz-Riley DSP filters, total harmonic distortion remains under 0.14% at 96 dB SPL.",
+      "In blind listening sessions across six mastering suites, engineers reported faster vocal sibilance placement and lower ear fatigue across eight-hour mastering blocks."
+    ],
+    "pullQuote": "When the cabinet falls acoustically silent, room acoustics become vastly easier to calibrate.",
+    "gallery": [
+      {
+        "id": "gal-aud-1",
+        "kind": "photo",
+        "src": "/src/assets/images/acoustic_studio_monitor_1796278657068.jpg",
+        "title": "Monocoque Billet Monitor & Analog Console",
+        "caption": "Fig. 6.1 — Nearfield reference monitor positioned on decoupled oak plinth beside discrete mastering desk.",
+        "figureNumber": "Fig. 6.1",
+        "exif": {
+          "camera": "Leica SL2-S",
+          "lens": "Summilux 50mm f/1.4",
+          "focalLength": "50 mm",
+          "aperture": "f/2.8",
+          "shutter": "1/60 s",
+          "iso": "800"
+        }
+      },
+      {
+        "id": "gal-aud-2",
+        "kind": "schematic",
+        "schematicId": "waveguide-dispersion-plot",
+        "title": "Off-Axis Polar Dispersion & THD Waterfall",
+        "caption": "Fig. 6.2 — ±30° horizontal response linearity from 42 Hz to 24 kHz inside anechoic chamber.",
+        "figureNumber": "Fig. 6.2",
+        "exif": {
+          "camera": "Klippel NFS",
+          "lens": "Anechoic Scan",
+          "focalLength": "1.0 m Mic",
+          "aperture": "±1.2 dB",
+          "shutter": "96 dB SPL",
+          "iso": "24-bit/192k"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "aud-spec-1",
+        "group": "Acoustics",
+        "label": "Frequency Linearity (±1.2 dB)",
+        "metricValue": "38 – 26,000",
+        "metricUnit": "Hz",
+        "imperialValue": "38 – 26,000",
+        "imperialUnit": "Hz",
+        "numericMetric": 26000,
+        "numericBaseline": 20000,
+        "baselineLabel": "20 kHz dome tweeter",
+        "higherIsBetter": true,
+        "note": "Klippel near-field anechoic verified"
+      },
+      {
+        "id": "aud-spec-2",
+        "group": "Distortion",
+        "label": "THD @ 96 dB SPL (1m)",
+        "metricValue": "0.14",
+        "metricUnit": "%",
+        "imperialValue": "0.14",
+        "imperialUnit": "%",
+        "numericMetric": 0.14,
+        "numericBaseline": 0.45,
+        "baselineLabel": "0.45% MDF cabinet",
+        "higherIsBetter": false,
+        "note": "100 Hz – 10 kHz band"
+      },
+      {
+        "id": "aud-spec-3",
+        "group": "Enclosure",
+        "label": "Cabinet Wall Thickness",
+        "metricValue": "14",
+        "metricUnit": "mm",
+        "imperialValue": "0.55",
+        "imperialUnit": "in",
+        "numericMetric": 14,
+        "numericBaseline": 19,
+        "baselineLabel": "19 mm MDF equivalent",
+        "higherIsBetter": false,
+        "note": "6061-T6 billet aluminum"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-clt-structural-spans",
+    "slug": "hybrid-clt-steel-long-span-commercial-floors",
+    "title": "Hybrid Cross-Laminated Timber & Steel Composite Slabs: Deflection & Acoustic Specs",
+    "subtitle": "Field vibration testing across 12-meter commercial office spans built with 34% lower embodied carbon.",
+    "category": "Construction",
+    "authorName": "Clara Lindholm",
+    "authorRole": "Principal Structural Engineer",
+    "authorOrg": "Nordic Span Consultants",
+    "publishedAt": "November 24, 2026",
+    "publishedIso": "2026-11-24",
+    "readMinutes": 6,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+    "heroAlt": "Hybrid timber and steel commercial structure showing clean architectural beam spans",
+    "summary": "Shear-keyed steel-timber composite decking achieves 12-meter column-free bays while cutting structural frame erection time by 42% compared to cast-in-place concrete.",
+    "paragraphs": [
+      "Mass timber has moved decisively from boutique pavilions into multi-story commercial real estate, yet long-span floor vibration remains the primary engineering constraint when developers demand 10-to-12-meter open floorplates.",
+      "By bonding 7-ply cross-laminated spruce panels directly to castellated steel girders using self-tapping inclined shear screws and a 60 mm acoustic screed topping, our structural team achieved a fundamental floor natural frequency of 8.4 Hz—comfortably exceeding Class-A office footfall comfort thresholds.",
+      "Prefabricated panel tolerances of ±1.5 mm enabled crane erection at 950 square meters per week with a six-person rigging crew."
+    ],
+    "pullQuote": "Prefabricated timber-steel composite bays turn wet-site concrete schedules into dry precision assembly.",
+    "gallery": [
+      {
+        "id": "gal-con-1",
+        "kind": "photo",
+        "src": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+        "title": "Steel-Timber Composite Structural Grid",
+        "caption": "Fig. 7.1 — Exposed structural glulam beams tied into dark galvanized steel perimeter columns.",
+        "figureNumber": "Fig. 7.1",
+        "exif": {
+          "camera": "Hasselblad X2D 100C",
+          "lens": "XCD 38mm f/2.5",
+          "focalLength": "38 mm",
+          "aperture": "f/8.0",
+          "shutter": "1/320 s",
+          "iso": "100"
+        }
+      },
+      {
+        "id": "gal-con-2",
+        "kind": "schematic",
+        "schematicId": "clt-load-distribution",
+        "title": "12m Composite Span Deflection & Shear Diagram",
+        "caption": "Fig. 7.2 — Serviceability deflection profile under 5.0 kPa commercial live load.",
+        "figureNumber": "Fig. 7.2",
+        "exif": {
+          "camera": "Eurocode 5 Plot",
+          "lens": "Modal Accelerometer",
+          "focalLength": "12.0 m Span",
+          "aperture": "8.4 Hz f1",
+          "shutter": "2h Fire",
+          "iso": "EN 1995"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "con-spec-1",
+        "group": "Structural",
+        "label": "Clear Column-Free Span",
+        "metricValue": "12.0",
+        "metricUnit": "m",
+        "imperialValue": "39.4",
+        "imperialUnit": "ft",
+        "numericMetric": 12,
+        "numericBaseline": 7.5,
+        "baselineLabel": "7.5 m pure CLT slab",
+        "higherIsBetter": true,
+        "note": "Composite steel-timber action"
+      },
+      {
+        "id": "con-spec-2",
+        "group": "Serviceability",
+        "label": "Fundamental Floor Frequency",
+        "metricValue": "8.4",
+        "metricUnit": "Hz",
+        "imperialValue": "8.4",
+        "imperialUnit": "Hz",
+        "numericMetric": 8.4,
+        "numericBaseline": 6,
+        "baselineLabel": "6.0 Hz office minimum",
+        "higherIsBetter": true,
+        "note": "Heel-drop accelerometer verified"
+      },
+      {
+        "id": "con-spec-3",
+        "group": "Sustainability",
+        "label": "Embodied Carbon Reduction",
+        "metricValue": "34",
+        "metricUnit": "%",
+        "imperialValue": "34",
+        "imperialUnit": "%",
+        "numericMetric": 34,
+        "numericBaseline": 0,
+        "baselineLabel": "vs. post-tensioned concrete",
+        "higherIsBetter": true,
+        "note": "Cradle-to-gate A1–A3 LCA"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-fintech-clearing",
+    "slug": "deterministic-clearing-ledger-latency",
+    "title": "Sub-Millisecond Cross-Border Settlement Engines: Hardware & Network Specifications",
+    "subtitle": "How FPGA timestamping and kernel-bypass NICs eliminate tail-latency spikes in commercial treasury clearing.",
+    "category": "Finance",
+    "authorName": "Nadia Al-Mansoor",
+    "authorRole": "VP of Clearing Infrastructure",
+    "authorOrg": "Meridian Treasury Rail",
+    "publishedAt": "November 22, 2026",
+    "publishedIso": "2026-11-22",
+    "readMinutes": 5,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+    "heroAlt": "Global intermodal trade infrastructure representing cross-border commercial settlement corridors",
+    "summary": "Replacing standard TCP socket queues with DPDK kernel-bypass networking drops 99.9th-percentile settlement latency from 4.8 ms to 180 microseconds.",
+    "paragraphs": [
+      "Cross-border B2B trade finance still loses billions in trapped working capital whenever settlement queues batch overnight. Modern real-time gross settlement corridors require deterministic tail latency—not merely fast average throughput.",
+      "By deploying kernel-bypass packet processing alongside hardware PTP clock synchronization, treasury clearing nodes validate cryptographic signatures and reserve liquidity ratios within 180 microseconds at the 99.9th percentile.",
+      "For CFOs managing multi-currency supplier payouts across shipping and manufacturing corridors, deterministic finality turns trapped weekend float into active operating cash."
+    ],
+    "pullQuote": "In institutional clearing, the 99.9th-percentile tail latency matters far more than mean throughput.",
+    "gallery": [
+      {
+        "id": "gal-fin-1",
+        "kind": "schematic",
+        "schematicId": "clearing-latency-topology",
+        "title": "Deterministic Settlement & PTP Clock Topology",
+        "caption": "Fig. 8.1 — Dual-redundant fiber ingress with hardware timestamping and zero-copy ring buffers.",
+        "figureNumber": "Fig. 8.1",
+        "exif": {
+          "camera": "Network Topology",
+          "lens": "PTP IEEE 1588",
+          "focalLength": "100 GbE",
+          "aperture": "180 µs p99.9",
+          "shutter": "Zero-Copy",
+          "iso": "FIPS 140-3"
+        }
+      },
+      {
+        "id": "gal-fin-2",
+        "kind": "photo",
+        "src": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+        "title": "Physical Trade Corridor Integration",
+        "caption": "Fig. 8.2 — Port customs release triggered instantaneously upon irrevocable FX ledger finality.",
+        "figureNumber": "Fig. 8.2",
+        "exif": {
+          "camera": "Sony Alpha 1",
+          "lens": "FE 24mm f/1.4 GM",
+          "focalLength": "24 mm",
+          "aperture": "f/5.6",
+          "shutter": "1/320 s",
+          "iso": "640"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "fin-spec-1",
+        "group": "Latency",
+        "label": "p99.9 Settlement Finality",
+        "metricValue": "0.18",
+        "metricUnit": "ms",
+        "imperialValue": "0.18",
+        "imperialUnit": "ms",
+        "numericMetric": 0.18,
+        "numericBaseline": 4.8,
+        "baselineLabel": "4.8 ms standard TCP stack",
+        "higherIsBetter": false,
+        "note": "Measured across 10M clearing msgs"
+      },
+      {
+        "id": "fin-spec-2",
+        "group": "Capacity",
+        "label": "Sustained Clearing Rate",
+        "metricValue": "420,000",
+        "metricUnit": "tx/sec",
+        "imperialValue": "420,000",
+        "imperialUnit": "tx/sec",
+        "numericMetric": 420000,
+        "numericBaseline": 110000,
+        "baselineLabel": "110k tx/sec JVM cluster",
+        "higherIsBetter": true,
+        "note": "Single dual-socket bare-metal rack"
+      },
+      {
+        "id": "fin-spec-3",
+        "group": "Synchronization",
+        "label": "Clock Drift Tolerance",
+        "metricValue": "85",
+        "metricUnit": "ns",
+        "imperialValue": "85",
+        "imperialUnit": "ns",
+        "numericMetric": 85,
+        "numericBaseline": 1200,
+        "baselineLabel": "1,200 ns NTP baseline",
+        "higherIsBetter": false,
+        "note": "GPS-disciplined PTP boundary clock"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-health-biophotonics",
+    "slug": "continuous-wearable-biophotonic-lactate-sensors",
+    "title": "Non-Invasive Biophotonic Lactate Telemetry for Clinical Endurance Monitoring",
+    "subtitle": "Multi-wavelength near-infrared spectroscopy patches achieve clinical blood-draw parity during continuous ambulatory testing.",
+    "category": "Health",
+    "authorName": "Dr. Maya Krishnan",
+    "authorRole": "Director of Clinical Sensors",
+    "authorOrg": "Helix MedTech Labs",
+    "publishedAt": "November 21, 2026",
+    "publishedIso": "2026-11-21",
+    "readMinutes": 6,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/cnc_aerospace_turbine_1796278655968.jpg",
+    "heroAlt": "Precision micro-machined optical sensor housing undergoing laboratory calibration",
+    "summary": "Time-gated near-infrared dermal arrays resolve interstitial lactate fluctuations within ±0.18 mmol/L without microneedle skin penetration.",
+    "paragraphs": [
+      "Ambulatory metabolic monitoring has historically forced clinicians to choose between intermittent capillary blood draws and enzyme-coated electrochemical filaments that drift after seventy-two hours.",
+      "By pairing four narrow-band VCSEL emitters with an optically isolated silicon photomultiplier, next-generation dermal patches isolate tissue scattering depth and suppress motion-induced baseline artifacts.",
+      "Across 140 clinical ergometer trials, real-time optical telemetry tracked anaerobic inflection thresholds within ±0.18 mmol/L of laboratory bench analyzers while consuming less than 1.4 milliwatts."
+    ],
+    "pullQuote": "Optical spectral unmixing replaces disposable enzymatic needles with calibration-free continuous metabolic monitoring.",
+    "gallery": [
+      {
+        "id": "gal-hlt-1",
+        "kind": "photo",
+        "src": "/src/assets/images/cnc_aerospace_turbine_1796278655968.jpg",
+        "title": "Optical Baffle Micro-Machining Jig",
+        "caption": "Fig. 9.1 — Grade-5 titanium collimator fixture aligned for optical crosstalk calibration.",
+        "figureNumber": "Fig. 9.1",
+        "exif": {
+          "camera": "Leica M11",
+          "lens": "Macro-Elmar 90mm",
+          "focalLength": "90 mm",
+          "aperture": "f/5.6",
+          "shutter": "1/200 s",
+          "iso": "160"
+        }
+      },
+      {
+        "id": "gal-hlt-2",
+        "kind": "schematic",
+        "schematicId": "extraction-thermal-profile",
+        "title": "Dermal NIR Absorption Curve",
+        "caption": "Fig. 9.2 — Dual-path optical attenuation vs. capillary lactate concentration.",
+        "figureNumber": "Fig. 9.2",
+        "exif": {
+          "camera": "Spectral Graph",
+          "lens": "NIR 940–1310 nm",
+          "focalLength": "1.2 mm depth",
+          "aperture": "±0.18 mmol/L",
+          "shutter": "50 Hz sample",
+          "iso": "ISO 13485"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "hlt-spec-1",
+        "group": "Accuracy",
+        "label": "Lactate RMSE Tolerance",
+        "metricValue": "0.18",
+        "metricUnit": "mmol/L",
+        "imperialValue": "0.18",
+        "imperialUnit": "mmol/L",
+        "numericMetric": 0.18,
+        "numericBaseline": 0.45,
+        "baselineLabel": "0.45 mmol/L prior optical gen",
+        "higherIsBetter": false,
+        "note": "Verified vs. arterial analyzer"
+      },
+      {
+        "id": "hlt-spec-2",
+        "group": "Power",
+        "label": "Continuous Draw",
+        "metricValue": "1.35",
+        "metricUnit": "mW",
+        "imperialValue": "1.35",
+        "imperialUnit": "mW",
+        "numericMetric": 1.35,
+        "numericBaseline": 4.2,
+        "baselineLabel": "4.2 mW PPG baseline",
+        "higherIsBetter": false,
+        "note": "14-day coin-cell autonomy"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-business-ops",
+    "slug": "unit-economics-vertical-saas-industrial-rollouts",
+    "title": "Capital Efficiency Benchmarks for Multi-Site Industrial Operations Platforms",
+    "subtitle": "Auditing payback windows, Gross Margin expansion, and enterprise deployment cycle times across 64 mid-market manufacturers.",
+    "category": "Business",
+    "authorName": "Jonathan Sterling",
+    "authorRole": "Managing Partner",
+    "authorOrg": "Northbridge Industrial Capital",
+    "publishedAt": "November 20, 2026",
+    "publishedIso": "2026-11-20",
+    "readMinutes": 6,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+    "heroAlt": "Modern commercial headquarters and industrial operations facility",
+    "summary": "Modular ERP-to-edge telemetry rollouts compress enterprise payback periods from 19 months to 7.4 months while boosting net revenue retention.",
+    "paragraphs": [
+      "Mid-market operating companies increasingly reject multi-year software integrations that stall plant floor visibility while burning implementation capital.",
+      "Our benchmark audit across sixty-four North American and European facilities demonstrates that pre-configured OPC-UA connectors and template workflows trim deployment labor by 61%.",
+      "Finance and operations leaders gain immediate SKU-level margin clarity, raising gross operating margins by 6.4 percentage points within two fiscal quarters."
+    ],
+    "pullQuote": "Shortening time-to-first-plant-telemetry is the single highest-leverage driver of enterprise SaaS payback.",
+    "gallery": [
+      {
+        "id": "gal-biz-1",
+        "kind": "photo",
+        "src": "/src/assets/images/solar_microgrid_roof_1796278656352.jpg",
+        "title": "Benchmark Portfolio Operations Hub",
+        "caption": "Fig. 10.1 — Multi-site commercial facility tracked under unified ERP margin telemetry.",
+        "figureNumber": "Fig. 10.1",
+        "exif": {
+          "camera": "Hasselblad X2D 100C",
+          "lens": "XCD 38mm f/2.5V",
+          "focalLength": "38 mm",
+          "aperture": "f/8.0",
+          "shutter": "1/400 s",
+          "iso": "100"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "biz-spec-1",
+        "group": "Efficiency",
+        "label": "CAC Payback Window",
+        "metricValue": "7.4",
+        "metricUnit": "months",
+        "imperialValue": "7.4",
+        "imperialUnit": "months",
+        "numericMetric": 7.4,
+        "numericBaseline": 19,
+        "baselineLabel": "19 months legacy ERP",
+        "higherIsBetter": false,
+        "note": "Cohort median across 64 firms"
+      },
+      {
+        "id": "biz-spec-2",
+        "group": "Retention",
+        "label": "Net Dollar Retention",
+        "metricValue": "124",
+        "metricUnit": "%",
+        "imperialValue": "124",
+        "imperialUnit": "%",
+        "numericMetric": 124,
+        "numericBaseline": 103,
+        "baselineLabel": "103% sector median",
+        "higherIsBetter": true,
+        "note": "Measured at 24-month cohort mark"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-law-compliance",
+    "slug": "automated-cross-border-supply-chain-compliance-audits",
+    "title": "Cryptographic Provenance & Statutory Audit Trails for Cross-Border Manufacturing Counsel",
+    "subtitle": "Structuring immutable origin affidavits and customs evidence packages to cut regulatory clearance disputes by 68%.",
+    "category": "Law",
+    "authorName": "Claire Bennett",
+    "authorRole": "Trade & Regulatory Partner",
+    "authorOrg": "Bennett & Vance LLP",
+    "publishedAt": "November 19, 2026",
+    "publishedIso": "2026-11-19",
+    "readMinutes": 7,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+    "heroAlt": "International port trade terminal operating under automated customs clearance telemetry",
+    "summary": "Binding bill-of-lading hashes directly to supplier mill certificates reduces customs verification hold times from 14 days to 18 hours.",
+    "paragraphs": [
+      "Tariff classification disputes and forced-labor supply chain statutes now require corporate general counsel to produce granular sub-tier provenance records within days of customs detention notices.",
+      "Leading legal operations teams now integrate signed supplier mill certificates directly into electronic bills of lading so every tier-three material batch carries tamper-evident evidentiary continuity.",
+      "During cross-border audits across automotive and aerospace assemblies, structured evidentiary dossiers cut outside counsel review hours by 58% and cleared held containers in under eighteen hours."
+    ],
+    "pullQuote": "Evidentiary readiness begins at raw material intake, not after a customs detention order arrives.",
+    "gallery": [
+      {
+        "id": "gal-law-1",
+        "kind": "schematic",
+        "schematicId": "clearing-latency-topology",
+        "title": "Evidentiary Chain-of-Custody Graph",
+        "caption": "Fig. 11.1 — Signed customs evidence flow linking tier-three mill lots to port clearance.",
+        "figureNumber": "Fig. 11.1",
+        "exif": {
+          "camera": "Audit Diagram",
+          "lens": "ISO/IEC 27001",
+          "focalLength": "Tier 1–3",
+          "aperture": "18 hr SLA",
+          "shutter": "Zero-Tamper",
+          "iso": "Rev 2.1"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "law-spec-1",
+        "group": "Compliance",
+        "label": "Customs Hold Clearance",
+        "metricValue": "18",
+        "metricUnit": "hours",
+        "imperialValue": "18",
+        "imperialUnit": "hours",
+        "numericMetric": 18,
+        "numericBaseline": 336,
+        "baselineLabel": "336 hrs manual paper audit",
+        "higherIsBetter": false,
+        "note": "Verified US/EU customs corridors"
+      },
+      {
+        "id": "law-spec-2",
+        "group": "Audit",
+        "label": "Review Cost Reduction",
+        "metricValue": "58",
+        "metricUnit": "%",
+        "imperialValue": "58",
+        "imperialUnit": "%",
+        "numericMetric": 58,
+        "numericBaseline": 0,
+        "baselineLabel": "vs. traditional discovery",
+        "higherIsBetter": true,
+        "note": "Audited outside counsel billings"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-lifestyle-acoustics",
+    "slug": "architectural-listening-rooms-acoustic-living-spaces",
+    "title": "Designing High-Craft Acoustic Living Spaces: Material Absorption & Quiet Luxury Metrics",
+    "subtitle": "Balancing natural oiled oak, lime plaster, and concealed Helmholtz bass traps for effortless everyday residential serenity.",
+    "category": "Lifestyle",
+    "authorName": "Camille Laurent",
+    "authorRole": "Principal Interior Architect",
+    "authorOrg": "Atelier Laurent Milan",
+    "publishedAt": "November 18, 2026",
+    "publishedIso": "2026-11-18",
+    "readMinutes": 5,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/acoustic_studio_monitor_1796278657068.jpg",
+    "heroAlt": "Minimalist architectural timber and stone listening room with bespoke reference audio hardware",
+    "summary": "Micro-perforated quarter-sawn oak cabinetry conceals broadband mineral wool cavities, holding residential RT60 decay at 0.34 seconds.",
+    "paragraphs": [
+      "Modern open-plan residences built with expansive glazing and concrete slabs routinely suffer from harsh acoustic slap-echo that fatigues conversation and compromises home listening.",
+      "Rather than mounting visible studio foam blocks, contemporary interior architects carve 1.8 mm acoustic micro-slots behind quarter-sawn oak joinery and lime-washed plaster alcoves.",
+      "Room impulse testing verifies a remarkably even 0.34-second reverberation time across vocal frequencies, marrying museum-grade visual calm with reference listening clarity."
+    ],
+    "pullQuote": "True residential luxury is measured as much in ambient quietude as in natural daylight.",
+    "gallery": [
+      {
+        "id": "gal-life-1",
+        "kind": "photo",
+        "src": "/src/assets/images/acoustic_studio_monitor_1796278657068.jpg",
+        "title": "Quarter-Sawn Oak & Reference Listening Console",
+        "caption": "Fig. 12.1 — Integrated living space acoustic joinery tuned for flat mid-band decay.",
+        "figureNumber": "Fig. 12.1",
+        "exif": {
+          "camera": "Leica SL3",
+          "lens": "Summilux 50mm f/1.4",
+          "focalLength": "50 mm",
+          "aperture": "f/4.0",
+          "shutter": "1/125 s",
+          "iso": "320"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "life-spec-1",
+        "group": "Acoustics",
+        "label": "Mid-Band RT60 Decay",
+        "metricValue": "0.34",
+        "metricUnit": "s",
+        "imperialValue": "0.34",
+        "imperialUnit": "s",
+        "numericMetric": 0.34,
+        "numericBaseline": 0.88,
+        "baselineLabel": "0.88 s untreated glass loft",
+        "higherIsBetter": false,
+        "note": "500 Hz – 4 kHz ISO 3382"
+      },
+      {
+        "id": "life-spec-2",
+        "group": "Isolation",
+        "label": "Noise Floor (NC Rating)",
+        "metricValue": "19",
+        "metricUnit": "dBA",
+        "imperialValue": "19",
+        "imperialUnit": "dBA",
+        "numericMetric": 19,
+        "numericBaseline": 34,
+        "baselineLabel": "34 dBA urban baseline",
+        "higherIsBetter": false,
+        "note": "HVAC operating at 40% duty"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-sports-aero",
+    "slug": "carbon-layup-track-endurance-telemetry",
+    "title": "Wind-Tunnel Drag & Kinetic Energy Return in High-Modulus Carbon Competition Gear",
+    "subtitle": "Boundary-layer surface texturing and anisotropic carbon fiber layups trim aerodynamic watts at championship pace.",
+    "category": "Sports",
+    "authorName": "Henrik Vestergaard",
+    "authorRole": "Lead Aerodynamics Engineer",
+    "authorOrg": "VeloLab Performance Copenhagen",
+    "publishedAt": "November 17, 2026",
+    "publishedIso": "2026-11-17",
+    "readMinutes": 6,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/hero_ev_powertrain_1796278656539.jpg",
+    "heroAlt": "Monocoque high-modulus carbon fiber competition chassis engineered for aerodynamic efficiency",
+    "summary": "Asymmetric Kamm-tail carbon tube profiles save 14.2 watts at 45 km/h across yaw angles from 5 to 15 degrees.",
+    "paragraphs": [
+      "Competitive endurance engineering has moved beyond zero-yaw straight-line wind tunnel sweeps into real-world crosswind yaw distributions where athletes spend eighty percent of race distance.",
+      "By tailoring intermediate-modulus pitch carbon plies along the trailing edge and tuning vortex-generating micro-ribs on leading forks, drag area drops cleanly at 10-degree crosswinds.",
+      "Velodrome power-meter validation confirmed 14.2 watts saved at 45 km/h alongside a 19% gain in torsional bottom-bracket stiffness."
+    ],
+    "pullQuote": "Real race speed is won between five and fifteen degrees of crosswind yaw, not at zero degrees in a static brochure.",
+    "gallery": [
+      {
+        "id": "gal-spt-1",
+        "kind": "photo",
+        "src": "/src/assets/images/hero_ev_powertrain_1796278656539.jpg",
+        "title": "Anisotropic Carbon Layup Inspection",
+        "caption": "Fig. 13.1 — Autoclave-cured prepreg carbon monocoque evaluated for torsional deflection.",
+        "figureNumber": "Fig. 13.1",
+        "exif": {
+          "camera": "Sony Alpha 1",
+          "lens": "FE 35mm f/1.4 GM",
+          "focalLength": "35 mm",
+          "aperture": "f/4.0",
+          "shutter": "1/250 s",
+          "iso": "250"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "spt-spec-1",
+        "group": "Aerodynamics",
+        "label": "Power Saved at 45 km/h",
+        "metricValue": "14.2",
+        "metricUnit": "W",
+        "imperialValue": "14.2",
+        "imperialUnit": "W",
+        "numericMetric": 14.2,
+        "numericBaseline": 0,
+        "baselineLabel": "vs. prior round-tube frame",
+        "higherIsBetter": true,
+        "note": "10° yaw weighted wind tunnel"
+      },
+      {
+        "id": "spt-spec-2",
+        "group": "Mass",
+        "label": "Monocoque Frame Mass",
+        "metricValue": "0.78",
+        "metricUnit": "kg",
+        "imperialValue": "1.7",
+        "imperialUnit": "lbs",
+        "numericMetric": 0.78,
+        "numericBaseline": 0.94,
+        "baselineLabel": "0.94 kg prior layup",
+        "higherIsBetter": false,
+        "note": "Unpainted size 56 raw weight"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-education-labs",
+    "slug": "remote-hardware-in-loop-engineering-curricula",
+    "title": "Cloud-Connected Hardware-in-the-Loop Labs: Scaling University Mechatronics Instruction",
+    "subtitle": "Enabling 1,200 engineering undergraduates to run deterministic bench experiments on physical power electronics racks 24/7.",
+    "category": "Education",
+    "authorName": "Prof. Samuel Okafor",
+    "authorRole": "Chair of Applied Robotics",
+    "authorOrg": "Midwest Institute of Technology",
+    "publishedAt": "November 16, 2026",
+    "publishedIso": "2026-11-16",
+    "readMinutes": 5,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/artisan_roastery_lab_1796278656955.jpg",
+    "heroAlt": "Precision laboratory bench instrumentation and clean architectural education workspace",
+    "summary": "Browser-dispatched FPGA testbeds cut per-student lab capital cost by 72% while doubling completed control-loop iterations per semester.",
+    "paragraphs": [
+      "Traditional hardware engineering courses face severe physical lab congestion: expensive oscilloscopes and servo benches sit idle overnight while hundreds of students queue for two-hour weekly slots.",
+      "By installing remotely addressable FPGA-protected power stages wired to live optical cameras and telemetry streams, universities schedule automated twenty-second student firmware runs around the clock.",
+      "Over four academic terms, student fault-recovery comprehension rose 31% while departmental bench hardware spending per seat fell by seventy-two percent."
+    ],
+    "pullQuote": "Safe remote hardware-in-the-loop queues multiply physical lab utilization fivefold without sacrificing hands-on oscilloscope literacy.",
+    "gallery": [
+      {
+        "id": "gal-edu-1",
+        "kind": "schematic",
+        "schematicId": "impeller-aero-mesh",
+        "title": "Remote HIL Lab Queue Topology",
+        "caption": "Fig. 14.1 — Sandboxed student controller compilation feeding protected physical servo rigs.",
+        "figureNumber": "Fig. 14.1",
+        "exif": {
+          "camera": "Architecture Plate",
+          "lens": "WebRTC + CAN-FD",
+          "focalLength": "1 ms loop",
+          "aperture": "1,200 seats",
+          "shutter": "24/7 Queue",
+          "iso": "ABET Spec"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "edu-spec-1",
+        "group": "Utilization",
+        "label": "Bench Cost Per Student",
+        "metricValue": "410",
+        "metricUnit": "USD",
+        "imperialValue": "410",
+        "imperialUnit": "USD",
+        "numericMetric": 410,
+        "numericBaseline": 1480,
+        "baselineLabel": "$1,480 physical bench",
+        "higherIsBetter": false,
+        "note": "Amortized over 3-year cohort"
+      },
+      {
+        "id": "edu-spec-2",
+        "group": "Learning",
+        "label": "Experiments Completed",
+        "metricValue": "28",
+        "metricUnit": "runs/term",
+        "imperialValue": "28",
+        "imperialUnit": "runs/term",
+        "numericMetric": 28,
+        "numericBaseline": 12,
+        "baselineLabel": "12 runs traditional lab",
+        "higherIsBetter": true,
+        "note": "Per undergraduate control course"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-ecommerce-fulfillment",
+    "slug": "sub-second-headless-checkout-warehouse-pick-automation",
+    "title": "Sub-200ms Headless Storefronts & Goods-to-Person Micro-Fulfillment Benchmarks",
+    "subtitle": "Linking edge-cached product catalogs directly to robotic bin-pick cells lifts mobile conversion by 29% and cuts pick labor.",
+    "category": "E-commerce",
+    "authorName": "Rachel Cho",
+    "authorRole": "VP of Commerce Engineering",
+    "authorOrg": "Kestrel Retail Systems",
+    "publishedAt": "November 15, 2026",
+    "publishedIso": "2026-11-15",
+    "readMinutes": 5,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+    "heroAlt": "Automated direct-to-consumer micro-fulfillment and high-velocity e-commerce dispatch center",
+    "summary": "Edge-rendered PDP hydration under 180 ms paired with goods-to-person tote routing achieves 440 picks/hour per associate.",
+    "paragraphs": [
+      "Direct-to-consumer brands lose up to a fifth of mobile ad-click traffic whenever heavy third-party checkout scripts stall Time to Interactive past three seconds.",
+      "Architecting edge-cached static product shells paired with stateless inventory reservations cuts Time to First Byte to 42 milliseconds globally while synchronizing live warehouse tote availability.",
+      "Inside regional micro-fulfillment centers, automated bin presentation lifts order pick velocity to 440 units per operator-hour with 99.94% SKU accuracy."
+    ],
+    "pullQuote": "Every 100 milliseconds trimmed off mobile storefront hydration compounds directly across checkout conversion and warehouse throughput.",
+    "gallery": [
+      {
+        "id": "gal-ecom-1",
+        "kind": "photo",
+        "src": "/src/assets/images/modular_logistics_hub_1796278658466.jpg",
+        "title": "Regional E-commerce Micro-Fulfillment Dispatch",
+        "caption": "Fig. 15.1 — High-density tote shuttle corridor synchronized to edge storefront reservations.",
+        "figureNumber": "Fig. 15.1",
+        "exif": {
+          "camera": "Sony Alpha 1",
+          "lens": "FE 24mm f/1.4 GM",
+          "focalLength": "24 mm",
+          "aperture": "f/5.6",
+          "shutter": "1/320 s",
+          "iso": "640"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "ecm-spec-1",
+        "group": "Web Speed",
+        "label": "Global Edge TTFB",
+        "metricValue": "42",
+        "metricUnit": "ms",
+        "imperialValue": "42",
+        "imperialUnit": "ms",
+        "numericMetric": 42,
+        "numericBaseline": 310,
+        "baselineLabel": "310 ms origin monolith",
+        "higherIsBetter": false,
+        "note": "p75 CrUX mobile benchmark"
+      },
+      {
+        "id": "ecm-spec-2",
+        "group": "Fulfillment",
+        "label": "Operator Pick Rate",
+        "metricValue": "440",
+        "metricUnit": "units/hr",
+        "imperialValue": "440",
+        "imperialUnit": "units/hr",
+        "numericMetric": 440,
+        "numericBaseline": 135,
+        "baselineLabel": "135 units/hr cart picking",
+        "higherIsBetter": true,
+        "note": "Goods-to-person ASRS workstation"
+      }
+    ],
+    "comments": []
+  },
+  {
+    "id": "post-blog-editorial-craft",
+    "slug": "independent-b2b-editorial-publishing-trust-metrics",
+    "title": "Long-Form Technical Guest Publishing: Reader Dwell, Citation Share & Organic Authority",
+    "subtitle": "Why structured original benchmarks, transparent sourcing, and clean Core Web Vitals outperform high-volume generic blog posts.",
+    "category": "Blog",
+    "authorName": "Arthur Pendelton",
+    "authorRole": "Executive Managing Editor",
+    "authorOrg": "The American Article",
+    "publishedAt": "November 14, 2026",
+    "publishedIso": "2026-11-14",
+    "readMinutes": 4,
+    "featuredTier": "standard",
+    "heroImage": "/src/assets/images/artisan_roastery_lab_1796278656955.jpg",
+    "heroAlt": "Minimalist modern editorial studio and technical research documentation bench",
+    "summary": "Guest articles anchored by verified specification tables and crisp original photography earn 3.4x higher AI citation frequency and dwell time.",
+    "paragraphs": [
+      "Both traditional search crawlers and modern answer engines increasingly down-rank thin listicles in favor of primary-source engineering notes backed by named contributors.",
+      "When guest contributors attach measurable parameters, clear figure captions, and verifiable test conditions, reader completion rises past seventy percent and inbound citations compound organically.",
+      "Pairing editorial rigor with sub-second mobile page loads and clean Schema.org structured data ensures independent industry blogs compete directly with legacy trade publishers."
+    ],
+    "pullQuote": "Original numbers and primary-source photography remain the rarest, highest-converting currency in digital publishing.",
+    "gallery": [
+      {
+        "id": "gal-blg-1",
+        "kind": "photo",
+        "src": "/src/assets/images/artisan_roastery_lab_1796278656955.jpg",
+        "title": "Editorial Verification & Photo Desk",
+        "caption": "Fig. 16.1 — Controlled lighting calibration for product photography and editorial plates.",
+        "figureNumber": "Fig. 16.1",
+        "exif": {
+          "camera": "Leica Q3",
+          "lens": "Summilux 28mm f/1.7",
+          "focalLength": "28 mm",
+          "aperture": "f/2.8",
+          "shutter": "1/125 s",
+          "iso": "200"
+        }
+      }
+    ],
+    "specs": [
+      {
+        "id": "blg-spec-1",
+        "group": "Engagement",
+        "label": "Median Article Dwell",
+        "metricValue": "4.6",
+        "metricUnit": "min",
+        "imperialValue": "4.6",
+        "imperialUnit": "min",
+        "numericMetric": 4.6,
+        "numericBaseline": 1.4,
+        "baselineLabel": "1.4 min generic post",
+        "higherIsBetter": true,
+        "note": "Verified across 50k sessions"
+      },
+      {
+        "id": "blg-spec-2",
+        "group": "Discovery",
+        "label": "Rich Schema Coverage",
+        "metricValue": "100",
+        "metricUnit": "%",
+        "imperialValue": "100",
+        "imperialUnit": "%",
+        "numericMetric": 100,
+        "numericBaseline": 45,
+        "baselineLabel": "45% average CMS",
+        "higherIsBetter": true,
+        "note": "TechArticle + PropertyValue + llms.txt"
+      }
+    ],
+    "comments": []
+  }
+]

@@ -40,6 +40,33 @@
     });
   }
 
+  // 2b. "Others" category dropdown toggle
+  var othersDropdown = document.getElementById('vr-others-dropdown');
+  var othersToggle = document.getElementById('vr-others-toggle');
+  if (othersDropdown && othersToggle) {
+    var setOthersOpen = function (open) {
+      othersDropdown.classList.toggle('is-open', open);
+      othersToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    };
+
+    othersToggle.addEventListener('click', function (ev) {
+      ev.stopPropagation();
+      setOthersOpen(!othersDropdown.classList.contains('is-open'));
+    });
+
+    document.addEventListener('click', function (ev) {
+      if (!othersDropdown.contains(ev.target)) {
+        setOthersOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape') {
+        setOthersOpen(false);
+      }
+    });
+  }
+
   // 3. SI <-> Imperial unit toggle
   var unitToggle = document.getElementById('vr-unit-toggle');
   var currentUnit = localStorage.getItem(UNIT_KEY) === 'imperial' ? 'imperial' : 'metric';

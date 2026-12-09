@@ -36,6 +36,13 @@ function ensurePostsStore(): GuestPost[] {
     const raw = fs.readFileSync(POSTS_FILE, 'utf-8');
     const parsed = JSON.parse(raw);
     if (Array.isArray(parsed) && parsed.length > 0) {
+      const existingIds = new Set(parsed.map((p: GuestPost) => p.id));
+      const missingSeeds = SEED_POSTS.filter((seed) => !existingIds.has(seed.id));
+      if (missingSeeds.length > 0) {
+        const merged = [...(parsed as GuestPost[]), ...missingSeeds];
+        fs.writeFileSync(POSTS_FILE, JSON.stringify(merged, null, 2), 'utf-8');
+        return merged;
+      }
       return parsed as GuestPost[];
     }
   } catch {
@@ -343,7 +350,7 @@ async function startServer() {
       res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
       res.setHeader('Pragma', 'no-cache');
       res.setHeader('Expires', '0');
-      res.download(tmpZip, 'the-american-article-wp-theme-v1.2.0.zip', () => {
+      res.download(tmpZip, 'the-american-article-wp-theme-v1.4.0.zip', () => {
         fs.rmSync(tmpZip, { force: true });
       });
     } catch {
